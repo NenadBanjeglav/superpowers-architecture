@@ -108,6 +108,15 @@ Implementation validates the exact plan, source spec, and optional
 Foundation/receipt before codebase inspection. New SDD task briefs and review
 packages carry an exact v2 policy/dependency binding and reject stale inputs.
 
+Progress reads and completions require that same binding through `--binding
+BINDING_FILE`. Ledgers under `.superpowers/sdd/progress/` belong to an exact
+physical plan path and canonical revision. A successor plan starts empty.
+Legacy checkout-wide `progress.md` remains unchanged for manual recovery;
+applicable completion must be re-established against the selected plan.
+Malformed task headings/fences and empty or non-ancestor commit ranges are
+rejected before generated outputs are replaced. Task headings use unique
+positive integer IDs; fenced examples do not define tasks.
+
 Implementation uses TDD, sequential writers, task-scoped advisory review,
 Architecture Conformance, and a whole-branch review. Under Autonomous, in-scope
 code, test, docs, design, plan, and review repairs continue without a routine

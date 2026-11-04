@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+- **Progress API change:** reads and completions require the existing v2 SDD
+  binding (`--binding FILE`). Each physical plan path and canonical revision
+  has a separate, identity-checked ledger. Full dependency validation and
+  per-ledger serialization prevent stale or cross-plan completion. Existing
+  checkout-wide ledgers are preserved for manual recovery, never auto-adopted.
+- Task extraction validates the complete plan, rejecting duplicate/unsupported
+  numeric IDs and unclosed code fences. Fenced examples are ignored and
+  same/higher-level non-task headings end the selected task.
+- Review packages and completion records require a nonzero ancestor commit
+  range; equal, reversed, divergent and unrelated ranges fail before output
+  replacement. Valid ranges with a net-empty tree diff remain supported.
+- Source changes only; installed-host startup/workflow limits remain unchanged.
+
 ## 0.7.1 — 2026-09-18
 
 - Protects task-brief and review-package outputs from overwriting accepted

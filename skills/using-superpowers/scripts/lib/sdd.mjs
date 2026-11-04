@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import {
   lstat,
   mkdir,
@@ -8,6 +8,7 @@ import {
   realpath,
   rename,
   rm,
+  rmdir,
   stat,
   writeFile,
 } from 'node:fs/promises';
@@ -19,6 +20,7 @@ import { physicalFile, maskMarkdownFences, validateImplementationBinding } from 
 
 const TASK_NUMBER = /^[1-9][0-9]*$/;
 const PROGRESS_LINE = /^Task ([1-9][0-9]*): complete \(commits ([0-9a-f]{4,64})\.\.([0-9a-f]{4,64}), review (clean)\)$/;
+const PROGRESS_HEADER = 'Plan: ';
 const LOCK_RETRY_MS = 10;
 const LOCK_TIMEOUT_MS = 5000;
 const REVISION = /^sha256:[0-9a-f]{64}$/;
@@ -81,6 +83,16 @@ function requireRevision(value, label) {
 function resolveCommit(cwd, revision, label) {
   requireRevision(revision, label);
   return runGit(cwd, ['rev-parse', '--verify', `${revision}^{commit}`]).trim();
+}
+
+function validateCommitRange(cwd, baseRevision, headRevision) {
+  const base = resolveCommit(cwd, baseRevision, 'Base revision');
+  const head = resolveCommit(cwd, headRevision, 'Head revision');
+  if (base === head) fail('Commit range must be nonempty; base and head resolve to the same commit.');
+  if (runGit(cwd, ['merge-base', base, head]).trim() !== base) {
+    fail(`Invalid commit range: base ${base} must be an ancestor of head ${head}.`);
+  }
+  return { base, head, range: `${base}..${head}` };
 }
 
 function trimSection(text) {
@@ -164,13 +176,12 @@ function renderBindingContext(validated) {
 
 function findTaskLines(text, taskNumber) {
   const lines = normalizeLf(text).split('\n');
-  const selected = [];
-  let started = false;
+  const tasks = new Map();
+  let active = null;
   let fence = null;
 
-  for (const line of lines) {
+  for (const [index, line] of lines.entries()) {
     if (fence) {
-      if (started) selected.push(line);
       const closing = line.match(/^ {0,3}(`{3,}|~{3,})[ \t]*$/);
       if (closing && closing[1][0] === fence.character && closing[1].length >= fence.length) {
         fence = null;
@@ -180,25 +191,30 @@ function findTaskLines(text, taskNumber) {
 
     const opening = line.match(/^ {0,3}(`{3,}|~{3,})/);
     if (opening) {
-      fence = { character: opening[1][0], length: opening[1].length };
-      if (started) selected.push(line);
+      fence = { character: opening[1][0], length: opening[1].length, line: index + 1 };
       continue;
     }
 
-    const heading = line.match(/^#{1,6}[ \t]+Task[ \t]+([0-9]+)(?:[^0-9]|$)/);
-    if (heading) {
-      if (started) break;
-      if (Number(heading[1]) === taskNumber) {
-        started = true;
-        selected.push(line);
-      }
-      continue;
+    const heading = line.match(/^ {0,3}(#{1,6})[ \t]+(.*)$/);
+    if (!heading) continue;
+    const level = heading[1].length;
+    const isTask = /^Task(?:[ \t]|$)/.test(heading[2]);
+    if (active && (isTask || level <= active.level)) {
+      active.end = index;
+      active = null;
     }
-
-    if (started) selected.push(line);
+    if (isTask) {
+      const match = heading[2].match(/^Task[ \t]+([1-9][0-9]*)(?=[ \t:]|$)/);
+      if (!match) fail(`Invalid task heading at line ${index + 1}: ${line}. Use Task N with a positive integer ID.`);
+      const task = requireTaskNumber(match[1]);
+      if (tasks.has(task)) fail(`Duplicate Task ${task} at line ${index + 1}. Task IDs must be unique.`);
+      active = { start: index, end: lines.length, level };
+      tasks.set(task, active);
+    }
   }
-
-  return selected;
+  if (fence) fail(`Unclosed code fence starting at line ${fence.line}; close it before extracting tasks.`);
+  const selected = tasks.get(taskNumber);
+  return selected ? lines.slice(selected.start, selected.end) : [];
 }
 
 function parseProgressText(text, path) {
@@ -215,7 +231,7 @@ function parseProgressText(text, path) {
       unparsedLines.push(line);
       continue;
     }
-    const task = Number(match[1]);
+    const task = requireTaskNumber(match[1]);
     if (tasks.has(task)) {
       fail(`Duplicate progress entry for Task ${task} in ${path}.`);
     }
@@ -371,9 +387,7 @@ export async function createReviewPackage({
 }) {
   const validatedBinding = await validateSddBinding({ cwd, bindingPath });
   if (outFile) await assertOutputSafe(resolveFrom(cwd, outFile), protectedInputs(validatedBinding));
-  const base = resolveCommit(cwd, baseRevision, 'Base revision');
-  const head = resolveCommit(cwd, headRevision, 'Head revision');
-  const range = `${base}..${head}`;
+  const { base, head, range } = validateCommitRange(cwd, baseRevision, headRevision);
   const baseShort = runGit(cwd, ['rev-parse', '--short', base]).trim();
   const headShort = runGit(cwd, ['rev-parse', '--short', head]).trim();
   const commitText = trimSection(runGit(cwd, ['log', '--oneline', range]));
@@ -402,17 +416,42 @@ export async function createReviewPackage({
   return { path: outputPath, commitCount, byteCount: Buffer.byteLength(output, 'utf8'), bound: Boolean(validatedBinding), policy: validatedBinding?.policy ?? null };
 }
 
-export async function readProgress({ cwd = process.cwd() } = {}) {
+async function progressContext({ cwd, bindingPath }) {
+  if (!bindingPath) fail('Progress requires an exact plan binding. Supply --binding FILE; preserve legacy progress.md and reconcile it manually against the accepted plan.');
+  const validated = await validateSddBinding({ cwd, bindingPath });
+  const identity = { planPath: validated.plan.path, planRevision: validated.plan.revision };
+  const key = createHash('sha256').update(JSON.stringify(identity)).digest('hex');
   const workspace = await resolveSddWorkspace({ cwd });
-  const path = join(workspace, 'progress.md');
-  let text = '';
-  try {
-    text = await readFile(path, 'utf8');
-  } catch (error) {
-    if (error.code !== 'ENOENT') throw error;
+  return { validated, identity, path: join(workspace, 'progress', `${key}.md`) };
+}
+
+function requirePlanTask(validated, task) {
+  if (findTaskLines(validated.planText, task).length === 0) {
+    fail(`Task ${task} was not found in bound plan ${validated.plan.path}; fenced headings are ignored.`);
   }
-  const parsed = parseProgressText(text, path);
-  return { path, ...parsed };
+}
+
+async function readBoundProgress(context) {
+  const { validated, identity, path } = context;
+  const state = await assertOutputSafe(path, protectedInputs(validated));
+  if (!state) return { path, ...identity, entries: [], unparsedLines: [] };
+  const [header, ...lines] = normalizeLf(await readFile(path, 'utf8')).split('\n');
+  let recorded;
+  try { recorded = JSON.parse(header.slice(PROGRESS_HEADER.length)); } catch { /* diagnosed below */ }
+  if (!header.startsWith(PROGRESS_HEADER) || !recorded || Object.keys(recorded).length !== 2
+      || recorded.planPath !== identity.planPath || recorded.planRevision !== identity.planRevision) {
+    fail(`Progress ledger identity/header mismatch at ${path}; expected ${JSON.stringify(identity)}. Preserve the file and reconcile recovery evidence; never reset it.`);
+  }
+  const parsed = parseProgressText(lines.join('\n'), path);
+  for (const entry of parsed.entries) {
+    requirePlanTask(validated, entry.task);
+    validateCommitRange(validated.root, entry.base, entry.head);
+  }
+  return { path, ...identity, ...parsed };
+}
+
+export async function readProgress({ cwd = process.cwd(), bindingPath } = {}) {
+  return readBoundProgress(await progressContext({ cwd, bindingPath }));
 }
 
 export async function markProgressComplete({
@@ -421,31 +460,39 @@ export async function markProgressComplete({
   baseRevision,
   headRevision,
   review,
+  bindingPath,
 }) {
   const taskNumber = requireTaskNumber(task);
   if (review !== 'clean') fail('Review must be exactly "clean" before a task can be marked complete.');
-  const base = resolveCommit(cwd, baseRevision, 'Base revision');
-  const head = resolveCommit(cwd, headRevision, 'Head revision');
-  const entry = {
-    task: taskNumber,
-    base: runGit(cwd, ['rev-parse', '--short', base]).trim(),
-    head: runGit(cwd, ['rev-parse', '--short', head]).trim(),
-    review,
-  };
-  const workspace = await resolveSddWorkspace({ cwd });
-  const path = join(workspace, 'progress.md');
+  const initial = await progressContext({ cwd, bindingPath });
+  requirePlanTask(initial.validated, taskNumber);
+  const { base, head } = validateCommitRange(cwd, baseRevision, headRevision);
+  const entry = { task: taskNumber, base, head, review };
+  const { path } = initial;
+  await assertOutputSafe(path, protectedInputs(initial.validated));
+  await mkdir(dirname(path), { recursive: true });
   const lockPath = `${path}.lock`;
   await acquireProgressLock(lockPath);
   try {
-    const current = await readProgress({ cwd });
+    const revalidate = async () => {
+      const current = await progressContext({ cwd, bindingPath });
+      if (current.path !== path || current.validated.path !== initial.validated.path
+          || JSON.stringify(current.validated.binding) !== JSON.stringify(initial.validated.binding)) {
+        fail('Progress binding changed while completing the task; preserve state and retry with the selected exact plan.');
+      }
+      return current;
+    };
+    const context = await revalidate();
+    const current = await readBoundProgress(context);
     if (current.unparsedLines.length > 0) {
       fail(`Legacy or unrecognized progress entries exist in ${path}; refusing to replace the ledger. Read and reconcile that recovery state first.`);
     }
     const entries = current.entries.filter(({ task: existingTask }) => existingTask !== taskNumber);
     entries.push(entry);
-    await writeGeneratedOutput(path, formatProgress(entries));
-    return { path, entry, entries: entries.sort((left, right) => left.task - right.task) };
+    const checked = await revalidate();
+    await writeGeneratedOutput(path, `${PROGRESS_HEADER}${JSON.stringify(checked.identity)}\n${formatProgress(entries)}`, protectedInputs(checked.validated));
+    return { path, ...checked.identity, entry, entries: entries.sort((left, right) => left.task - right.task) };
   } finally {
-    await rm(lockPath, { recursive: true, force: true });
+    await rmdir(lockPath);
   }
 }

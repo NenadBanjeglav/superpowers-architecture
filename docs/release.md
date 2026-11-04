@@ -147,7 +147,11 @@ The matrix must cover:
    business/safety constraints and prior human approval facts.
 7. Portable SDD operations, exact policy/spec/plan/Foundation binding, stale
    dependency rejection, workspace-manager fixtures, serialization, paths
-   containing spaces, and missing-Node failure behavior.
+   containing spaces, and missing-Node failure behavior. Progress tests cover
+   exact plan/revision isolation, preserved legacy ledgers, binding drift under
+   the per-ledger lock, checked headers and retained task/range validity. Task
+   extraction rejects duplicate/unsupported IDs and unclosed fences. Review and
+   completion reject zero-commit or non-ancestor ranges without output changes.
 8. Startup hooks through PowerShell/cmd, Git Bash, WSL Bash, and an actual Unix
    checkout, including startup/resume/clear/compaction reinjection and the
    4,000-character envelope limit.

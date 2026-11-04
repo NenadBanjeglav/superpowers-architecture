@@ -2,22 +2,31 @@
 
 Read when preparing a task brief, committed review package, or progress record.
 All operations use the shared Node core under `using-superpowers/scripts/`.
-Use the active runtime's launcher; paths below are relative to the SDD skill.
+Use the active runtime's launcher by absolute path from the target working tree.
+Resolve the paths below against the SDD skill directory; do not change directory
+into the plugin to run them.
 
 | Operation | Bash / Git Bash / WSL / Unix | Windows cmd / PowerShell |
 | --- | --- | --- |
 | Workspace | `scripts/sdd-workspace` | `scripts/sdd-workspace.cmd` |
 | Bound task | `scripts/task-brief PLAN N OUTFILE BINDING_FILE` | `scripts/task-brief.cmd PLAN N OUTFILE BINDING_FILE` |
 | Bound review | `scripts/review-package BASE HEAD OUTFILE BINDING_FILE` | `scripts/review-package.cmd BASE HEAD OUTFILE BINDING_FILE` |
-| Read progress | `scripts/progress read` | `scripts/progress.cmd read` |
-| Complete task | `scripts/progress complete --task N --base BASE --head HEAD --review clean` | `scripts/progress.cmd complete --task N --base BASE --head HEAD --review clean` |
+| Read progress | `scripts/progress read --binding BINDING_FILE` | `scripts/progress.cmd read --binding BINDING_FILE` |
+| Complete task | `scripts/progress complete --binding BINDING_FILE --task N --base BASE --head HEAD --review clean` | `scripts/progress.cmd complete --binding BINDING_FILE --task N --base BASE --head HEAD --review clean` |
 
 New controllers pass the exact v2 SDD binding defined by `writing-plans`:
 policy, plan/spec paths and revisions, and all four Foundation fields. The core
 validates physical checkout containment and the complete plan/spec/Foundation
 graph, including the spec's manifest/base when the plan declares none. It extracts
 task text from the validated plan snapshot.
-Legacy positional calls are for legacy controllers only.
+Legacy positional brief/review calls are for legacy controllers only. Progress
+always requires the complete binding; no unbound completion or automatic legacy
+ledger adoption is supported.
+
+Task headings use unique positive integer IDs (`Task N`). The complete plan is
+checked before extraction: duplicate/unsupported IDs and unclosed backtick or
+tilde fences fail. Fenced example headings are ignored. A task ends at the next
+task or a same/higher-level heading; deeper step headings stay in its brief.
 
 Outputs must be regular generated files, separate from every bound input and
 existing lifecycle artifact. Linked files/directories, hardlinks and protected
@@ -49,10 +58,24 @@ status, commits, concise tests/concerns, and the report path.
 The task base is the commit recorded before dispatch, never HEAD~1. The final
 base is the verified branch-start/merge base. Ensure pending edits are explicitly
 reviewed before committing; committed range packages cannot cover unstaged bytes.
+Review and completion ranges must contain commits, with base an ancestor of head.
+Equal, reversed, divergent and unrelated ranges fail before output replacement.
+A valid ancestor range with a net-empty tree diff still reports its real commits.
 
-`progress read` returns completed entries and `unparsedLines`. Verify entries
-against Git; reconcile unrecognized state before dispatch/writes. After clean
-review, `progress complete` validates revisions and atomically replaces the
-task entry using the operation's serialization. Preserve the ignored ledger.
+`progress read --binding BINDING_FILE` returns the physical `planPath`, canonical
+`planRevision`, completed entries and `unparsedLines`. Each exact path/revision
+has its own ledger beneath `.superpowers/sdd/progress/`, with a checked identity
+header. Use the returned path. Reads validate recorded task IDs and commit ranges;
+the controller still verifies review evidence and current semantic selection.
+Unrecognized records remain visible and block writes. After clean review,
+`progress complete --binding BINDING_FILE ...` validates the task and dependency
+graph, rechecks that binding under the per-ledger lock, and atomically records
+completion with full commit IDs. Preserve the ignored ledger.
+
+A different plan path or revision starts with no completion entries. Preserve
+the old checkout-wide `.superpowers/sdd/progress.md` as recovery evidence; inspect
+it manually and re-establish applicable task/review evidence against the exact
+selected plan before recording completion. Never copy it into a bound ledger or
+delete/reset a header-mismatched ledger to bypass validation.
 After resume/compaction, reread disk and Git before trusting progress; if lost,
 recover from actual commits and evidence instead of redispatching everything.

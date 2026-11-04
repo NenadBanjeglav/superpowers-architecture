@@ -29,6 +29,15 @@ Shared Superpowers Architecture skills, prompts, references, and helper scripts.
   extraction and snapshot-based implementation traceability. Both consumers
   compare the spec's Foundation manifest/base even when the plan declares none;
   lifecycle and receipt validation retain their existing owners.
+- Progress read/complete require the same validated v2 binding. Ledgers are
+  keyed by physical plan path plus canonical revision and verify their embedded
+  identity. Completion revalidates the binding under its per-ledger lock; legacy
+  checkout-wide progress is preserved for manual recovery, never executed or
+  automatically migrated. Record full Git commit identities.
+- Task extraction scans the whole plan, rejects duplicate/unsupported integer
+  IDs and unclosed fences, and ends at the next task or same/higher-level heading.
+  Review/completion ranges require distinct commits with base an ancestor of
+  head. Keep validation and state semantics in sdd.mjs, CLI flags in spa.mjs.
 - SDD output writes protect every bound input and existing lifecycle artifacts,
   reject file/ancestor aliases and hardlinks, and replace only checked generated
   files through exclusive sibling temporaries. Workspace initialization preserves

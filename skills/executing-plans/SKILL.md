@@ -27,6 +27,13 @@ progress check-ins.
 7. Use `using-git-worktrees` only when the existing workspace policy permits
    it. A same-checkout handoff must remain in the recorded checkout.
 
+Use the v2 SDD binding from `writing-plans` for the shared progress read/complete
+operations (`--binding BINDING_FILE`), following
+[controller-details.md](../subagent-driven-development/references/controller-details.md).
+Verify the returned exact plan path/revision. A successor starts with a separate
+ledger; legacy checkout-wide entries remain recovery evidence and are never
+automatically counted as completion.
+
 Missing or stale evidence stops the affected operation with expected/actual
 values. Do not fabricate approval, use conversation memory, or switch checkout.
 
@@ -59,7 +66,8 @@ For each incomplete task in order:
    cannot-verify, and Architecture Conformance findings before moving on.
 8. Commit the coherent task when repository instructions and the authorized
    workflow call for commits. Record its base/head/review result in ignored
-   progress.
+   progress using the same exact binding. The committed range must be nonempty
+   with base an ancestor of head; never manufacture commits or review evidence.
 
 Continue through all tasks. Under Autonomous, in-scope code, test,
 documentation, design, plan, and review repairs are agent-owned. Do not ask

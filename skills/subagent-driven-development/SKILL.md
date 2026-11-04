@@ -36,10 +36,12 @@ from disk. Apply canonical evidence freshness; a nested skill alone causes no
 rerun.
 
 Use `using-git-worktrees` to verify the workspace without violating same-checkout
-affinity. Read progress through the shared operation. Verify completed entries
-against Git and resume at the first incomplete task. Reconcile unparsed legacy
-entries before writing progress or dispatching; never overwrite unknown recovery
-state or repeat a completed task because conversation context was lost.
+affinity. Read progress through the shared operation with the exact v2 binding
+(`--binding BINDING_FILE`). Verify returned plan path/revision and completed
+entries against Git and resume at the first incomplete task. Different plan
+identities have separate ledgers. Preserve legacy checkout-wide progress as
+recovery evidence, re-establishing its relevance before recording bound completion.
+Reconcile unparsed records before dispatch/writes; never overwrite unknown state.
 
 Read [product-evolution.md](../using-superpowers/references/product-evolution.md)
 and the existing authoritative current work/outcome
@@ -73,7 +75,9 @@ budget slice and sunset obligations in each task's context.
    repair. Track Minor findings for final triage.
 7. Inspect staged paths before commits; keep `docs/superpowers/**` and local-only
    instructions unstaged unless explicitly requested. Record the completed
-   task's base/head and clean review through the shared progress operation.
+   task's base/head and clean review through the shared progress operation with
+   the same exact binding. Base must be an ancestor of head with a nonzero commit
+   range; never invent a commit or review to satisfy this check.
 
 Do not pass accumulated controller history, pre-judge findings, or run multiple
 writers in one checkout. Read-only restrictions must be enforced by the host or

@@ -276,17 +276,19 @@ async function runSdd(command, args) {
   if (command === 'progress') {
     const [operation, ...operationArgs] = args;
     if (operation === 'read') {
-      requireArgumentCount('sdd progress read', operationArgs, 0);
-      return readProgress();
+      const options = parseOptions(operationArgs);
+      requireOnly(options, ['--binding']);
+      return readProgress({ bindingPath: options['--binding'] });
     }
     if (operation === 'complete') {
       const options = parseOptions(operationArgs);
-      requireOnly(options, ['--task', '--base', '--head', '--review']);
+      requireOnly(options, ['--task', '--base', '--head', '--review', '--binding']);
       return markProgressComplete({
         task: options['--task'],
         baseRevision: options['--base'],
         headRevision: options['--head'],
         review: options['--review'],
+        bindingPath: options['--binding'],
       });
     }
     fail(`Unknown sdd progress command ${operation ?? '(missing)'}.`);

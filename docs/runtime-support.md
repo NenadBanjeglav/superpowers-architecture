@@ -114,7 +114,8 @@ Node.js 20 or newer is required for:
   writer exclusion;
 - transactional existing-project workflow migration;
 - v1/v2 phase-handoff validation;
-- SDD workspace, bound briefs/packages, and progress;
+- SDD workspace, bound briefs/packages, and exact-plan progress (`--binding` is
+  required for progress reads and completions);
 - workspace preparation detection; and
 - compact startup rendering.
 

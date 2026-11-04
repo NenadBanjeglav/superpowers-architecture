@@ -114,8 +114,10 @@ New SDD consumers create one ignored JSON binding:
 
 Use the exact Foundation values when present. Pass this binding to shared
 `sdd task-brief` and `sdd review-package`; both reject stale dependencies and
-embed the validated context. Legacy positional calls remain available only for
-legacy controllers.
+embed the validated context. Pass it through `--binding BINDING_FILE` to both
+`sdd progress read` and `sdd progress complete`; progress belongs to this exact
+plan path/revision. Legacy positional brief/review calls remain available only
+for legacy controllers; progress requires the binding.
 
 For automated fresh-session mode, prepare a v2 implementation envelope. The
 plan is the phase artifact; the source-spec pair is mandatory; Foundation
