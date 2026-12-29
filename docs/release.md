@@ -4,13 +4,33 @@ Superpowers Architecture uses manual, evidence-bearing releases. Source-tree
 inspection can catch packaging defects, but it never substitutes for running
 the installed Codex adapter.
 
-The release package is Codex-only and optimized for GPT-6 Astra. GitHub hosts
+The release package is Codex-only and optimized for GPT-6.3 Astra. GitHub hosts
 its source, repository marketplace, tags, and release notes. Claude adapters and
 standalone skills.sh distribution are removed; npm remains unsupported.
 
 The complete package includes .codex-plugin/plugin.json, all 16 skills, shared
 operations, assets, and Codex hooks. The one-entry repository catalog locates
 that root package; it is not another product channel.
+
+## 0.8.0 Candidate Checks
+
+Keep public installation pins on the published tag until release. The 0.8.0
+candidate has no publication exception. Run these checks alongside the full
+matrix below and distinguish package, launcher and observed host evidence.
+
+- Check all eight dispatch examples from downstream projects with missing
+  and misleading skill trees. Verify isolated roles, correct roots, explicit
+  GPT-6.3 Astra and older selections, unavailable choices, retries and defaults.
+- Compare identical routing, staging, missing-coverage and unchanged-helper
+  cases. Record decisions, failed calls, repeat reads and unavailable metrics.
+  Report comparable UTF-8 file sizes separately from runtime measurements.
+- Check both bound generators, legacy regeneration, misplaced bindings,
+  per-plan progress, task boundaries and real ancestor ranges. Require unchanged
+  rejected outputs and complete pending patch coverage.
+- Verify stable roadmap text with separate revision, exact physical paths,
+  generic and receipt-backed planning, prompt drift and missing receipt failure.
+- Exercise normal and degraded serialized startup including overflow and final
+  newline. Verify all four events separately in the installed host.
 
 ## 0.6.0 Publication Exception
 

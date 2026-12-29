@@ -12,7 +12,7 @@ Public documentation and local Superpowers working docs.
 
 ## Local Contracts
 
-- Public docs describe Superpowers Architecture as a Codex-only plugin optimized for GPT-6 Astra.
+- Public docs describe Superpowers Architecture as a Codex-only plugin optimized for GPT-6.3 Astra.
 - Only the complete Codex plugin is supported. GitHub hosts source/releases; Claude and standalone skills.sh are removed. npm is unsupported and package.json is private tooling metadata.
 - Installation uses the repository marketplace and full plugin, with accurate new-session pickup and hook-trust requirements.
 - Prompt-size measurements describe explicit byte/read-set models, not empirical token, speed, or model-quality gains.
@@ -33,8 +33,9 @@ Public documentation and local Superpowers working docs.
   validates full physical/spec/plan/Foundation bindings. Keep source test results,
   installed package/helper evidence and observed host behavior distinct. Existing
   public interfaces, lifecycle hashes and accepted history remain supported.
-- Stage-aware workflow descriptions apply to 0.7.0 and later; installation pins,
-  package/plugin versions and changelog must agree. Keep historical 0.6.0 evidence
+- Stage-aware workflow descriptions apply to 0.7.0 and later; keep package and
+  plugin versions aligned with the changelog. Label unreleased candidates and
+  keep public install commands pinned to the published tag until release. Keep historical 0.6.0 evidence
   distinct from current source, installed-byte and actual host observations.
   Accepted specs/plans use immutable history and reviewed successors; current
   selection, stage/consumer evidence, subtraction, categories, budget and sunset

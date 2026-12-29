@@ -1,6 +1,6 @@
 ---
 name: wayfinder
-description: Use for project inception, missing Foundation, or project-wide direction and roadmap changes.
+description: Use for inception, establishing a project Foundation, or changing project direction and roadmap.
 ---
 
 # Wayfinder
@@ -134,8 +134,8 @@ Before progression confirm:
 - one destination, release boundary, and success definition are concrete;
 - Blueprint requirements and roadmap traceability are complete;
 - at least one outcome is `Ready for Brainstorming`;
-- the selected outcome's canonical prompt names its identity, physical
-  `WAYFINDING.md` path, and exact policy-accepted Foundation revision;
+- the stored prompt names its outcome and physical `WAYFINDING.md` path.
+  Bind the exact accepted revision separately at invocation.
 - Frontier, Fog, Out of Scope, permissions, and external-action limits are
   visible;
 - module/interface/seam/adapter/data-flow/test-surface decisions conform;
@@ -161,7 +161,8 @@ receive a Ready Foundation.
 For same-session mode, validate the exact Foundation with explicit policy and
 re-read Root Router, manifest-selected documents, the chosen roadmap section,
 applicable instructions, and relevant repository files. Then invoke
-`brainstorming` directly with the exact outcome identity and canonical prompt.
+`brainstorming` directly with the exact outcome identity, unchanged canonical prompt and
+separate validated manifest path and Foundation revision.
 
 If a fresh-session capability is missing, follow the durable fallback rather
 than inventing a substitute. Never describe a fork or subagent as a fresh phase.

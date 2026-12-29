@@ -1,37 +1,45 @@
 # Foundation Document Reviewer Prompt
 
-Dispatch this host-neutral request through the active runtime adapter:
+Render the review below to [PROMPT_FILE] using the
+[dispatch contract](../using-superpowers/references/dispatch-contract.md).
+Resolve the contract, rubric and evolution policy from the verified plugin.
+Resolve work inputs from the physical checkout. Append every manifest-selected
+file and applicable evidence file to `artifactPaths` once. Only for a first
+Draft with no selection owner, omit that path and describe the proposal.
 
 ```json
 {
   "role": "document-reviewer",
   "contextPolicy": "isolated",
   "capabilityTier": "balanced",
+  "promptPath": "[PROMPT_FILE]",
+  "artifactPaths": [
+    "[FOUNDATION_CONTRACT_FILE]",
+    "[CONFORMANCE_RUBRIC_FILE]",
+    "[PRODUCT_EVOLUTION_FILE]",
+    "[ABSOLUTE_FOUNDATION_MANIFEST]",
+    "[READABLE_CHANGES_FILE]",
+    "[POLICY_OWNER_FILE]",
+    "[CURRENT_OWNER_FILE]"
+  ],
   "workspacePolicy": "read-only-review"
 }
 ```
 
 ## Inputs
 
-Read every input fresh from disk:
+Read the following fresh from disk.
 
-- the exact
-  `skills/wayfinder/references/agentic-foundation-contract.md`;
-- the shared `skills/codebase-design/ARCHITECTURE-CONFORMANCE.md`;
-- the shared `skills/using-superpowers/references/product-evolution.md` and
-  actual evidence sources for the maturity/evolution facts;
-- the absolute `docs/agentic/WAYFINDING.md` manifest path and exact Draft
-  Foundation revision;
-- every manifest-selected Foundation file, including root files and every
-  selected optional document;
-- the readable Foundation changes and the ready roadmap outcome identified by
-  Wayfinder.
-- the exact effective **Approval Policy** (`Autonomous` or `Review-gated`) and
-  Workflow Policy Version 2 owner.
+- Plugin Foundation contract [FOUNDATION_CONTRACT_FILE], Architecture
+  Conformance [CONFORMANCE_RUBRIC_FILE] and [PRODUCT_EVOLUTION_FILE].
+- Manifest [ABSOLUTE_FOUNDATION_MANIFEST] at Draft [FOUNDATION_REVISION],
+  every selected file, maturity evidence, [READABLE_CHANGES_FILE] and the
+  ready roadmap outcome [OUTCOME_ID].
+- Workflow Policy Version 2 [POLICY_OWNER_FILE], [APPROVAL_POLICY] and
+  current selection [CURRENT_OWNER_FILE].
 
-If an input is missing, unreadable, outside the checkout, or inconsistent with
-the manifest, report an issue. Do not infer missing content from the dispatch
-conversation.
+Report missing, unreadable, inconsistent or out-of-root inputs as issues.
+Never infer them from conversation.
 
 ## Review Scope
 
@@ -55,7 +63,7 @@ Check:
    depth, locality, leverage, and test surface against the shared Architecture
    Conformance rubric;
 9. stable roadmap identities, prerequisites, dependencies, readiness, and one
-   canonical bounded Brainstorming prompt;
+   stable Brainstorming prompt, with the revision supplied separately;
 10. optional-document justification for every selected optional owner and
     absence of unjustified placeholders;
 11. visible Frontier, Fog, Out of Scope, remaining uncertainty, and a
@@ -73,9 +81,9 @@ adapter, data flow, depth/locality/leverage intent, or test surface. Under
 Autonomous, an in-scope correction returns through Draft and internal review to
 Ready. Review-gated changes return to readable user review.
 
-Apply the shared evolution review questions and report evidence-backed stage,
-consumer/compatibility, subtraction, test-category, sunset and budget verdicts
-through Architecture Conformance. Use satisfied, violation, or cannot verify;
+Answer the five subtraction questions. Report every rubric line with evidence,
+including stage, consumer/compatibility, subtraction, test-category, sunset
+and budget verdicts through Architecture Conformance. Use satisfied, violation, or cannot verify;
 reasoned non-applicability is valid. Required missing evidence blocks readiness.
 Foundation current truth remains managed-editable; accepted spec/plan history
 and ledger entries are not rewritten. Review the existing outcome selection

@@ -1,12 +1,14 @@
 # Superpowers Architecture
 
-**Architecture-first Superpowers for Codex, optimized for GPT-6 Astra.**
+**Architecture-first Superpowers for Codex, optimized for GPT-6.3 Astra.**
 
 Superpowers Architecture is a Codex plugin that carries a project from a clear
 foundation through design, planning, implementation, review, and verification.
 The workflow is **stage-aware, evidence-gated, reversible, and subtractive**.
-Version 0.7.1 protects generated outputs and strengthens exact workflow bindings. Autonomous execution is the default; architecture, TDD,
-and review checks remain built in.
+**0.8.0 is an unreleased source candidate.** It ties task progress to the
+selected plan, protects binding files and clarifies worker and reviewer scope.
+Autonomous execution is the default. Architecture, TDD and review checks remain
+built in.
 
 The complete Codex plugin is the only supported package. It includes all
 16 skills, shared Node.js operations, and startup hooks. Claude, standalone
@@ -14,8 +16,10 @@ skills.sh installation, and npm distribution are unsupported.
 
 ## Install
 
-Requires Node.js 20+ and a Codex client with plugin support. Select GPT-6 Astra
-in Codex; the plugin preserves that choice for workers and reviewers.
+Requires Node.js 20+ and a Codex client with plugin support. These commands
+install **published 0.7.1**. To evaluate 0.8.0, use a checkout of the candidate
+and the [local development instructions](docs/installation.md#local-development).
+Select GPT-6.3 Astra in Codex for the candidate.
 
 ```sh
 codex plugin marketplace add NenadBanjeglav/superpowers-architecture --ref v0.7.1
@@ -36,13 +40,10 @@ Start each task by explicitly loading the entry skill:
 $superpowers-architecture:using-superpowers
 ```
 
-**Runtime limitation:** 0.7.1 repairs SDD and handoff integrity;
-it does not repair startup hook delivery. Automatic startup failed in the prior
-Windows 0.6.0 checks, including after hook trust and an app restart. Automatic
-startup, context recovery, and complete installed-host workflows remain unverified
-for 0.7.1. Invoke the entry skill again after resuming, clearing, or compacting
-context. See [Runtime Support](docs/runtime-support.md#071-verification-status)
-for the source evidence and remaining gaps.
+**Runtime limits.** Automatic startup failed during the Windows 0.6.0 checks.
+Automatic startup, context recovery and complete installed workflows remain
+unverified for 0.7.1 and the 0.8.0 candidate. Invoke the entry skill again after
+resuming, clearing or compacting context. See [Runtime Support](docs/runtime-support.md).
 
 For a new project or a change in project direction:
 
@@ -56,6 +57,8 @@ For one bounded feature in an established project:
 Use brainstorming to design <outcome>, then carry it through implementation and verification.
 ```
 
+For a read-only architecture assessment, use `improve-codebase-architecture`.
+For implementation review against accepted requirements, use `requesting-code-review`.
 For a regression, start with `systematic-debugging`. A read-only explanation
 does not create unsolicited design artifacts.
 
@@ -118,15 +121,15 @@ preserved; the workflow does not ask for it again at every phase.
 
 ## What Changed for Astra
 
-Following OpenAI's
-[guidance on skills and prompts for GPT-6 Astra](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra),
-the catalog uses short, distinct triggers and skills load detailed procedures
-when needed. Repeated coaching and redundant diagrams are removed. Verification
-reuses current evidence; reviews cover complete task ranges and reuse an exact
-unchanged final review.
+The 0.8.0 candidate loads fresh-session instructions only for handoffs. Each
+worker receives one task, the global constraints and absolute paths to its
+policy and project inputs. Reviewers can inspect relevant unchanged helpers
+when a change depends on them.
 
-The architecture workflow, TDD, review, exact lifecycle, and Foundation contracts
-remain. Smaller prompts are not a measured performance claim.
+The Codex adapter preserves explicit model choices for workers, reviewers and
+retries. If it cannot verify a choice, it reports the gap and withholds dispatch.
+Without a selection, it inherits the permitted host default. Shorter instructions
+alone do not establish faster execution or better model performance.
 
 ## Local Project Documentation
 

@@ -1,7 +1,7 @@
 # Codex Tool Mapping
 
 Superpowers Architecture supports the complete Codex plugin and is optimized
-for GPT-6 Astra. Shared skills own workflow policy; this reference owns concrete
+for GPT-6.3 Astra. Shared skills own workflow policy; this reference owns concrete
 Codex capabilities. Inspect the active host schema rather than assuming a tool
 exists or using a stale API shape.
 
@@ -21,14 +21,21 @@ a model override enforced by plugin metadata.
 
 ## Model Selection
 
-Honor an explicit GPT-6 Astra selection for every worker, reviewer, capability
-tier, and retry. When advertised by the active schema, its model identifier is
-`gpt-6-astra`. Do not substitute a cheaper, faster, or supposedly stronger model.
-If unavailable, report the mismatch; do not silently replace the user’s choice.
-Without an explicit choice, preserve the host default or map the requested tier
-only to advertised capabilities. Do not set a new reasoning-effort default.
-Blocked work calls for better evidence, context, diagnosis, or decomposition
-before retrying.
+Use the active model-list and operation schemas. Apply the same rule to every
+worker, reviewer, capability tier, retry and authorized phase handoff.
+
+- **Explicit and available:** Preserve the exact selection. GPT-6.3 Astra maps
+  to `gpt-6.3-astra` here. An explicit GPT-6 Astra selection maps to the
+  distinct `gpt-6-astra` when offered. Require a permitted override or proven
+  inheritance of the requested model. Respect isolation constraints.
+- **Explicit but unavailable or unprovable:** Withhold the dispatch or launch.
+  Report the mismatch and use only a permitted non-substituting fallback.
+  Never drop the selection, switch models or trade quality for speed.
+- **No explicit choice:** Inherit the permitted host default. Tiers describe
+  task needs. They do not select a model or change reasoning effort.
+
+Report the requested model and distinguish observed execution from a requested
+override. For retries, improve evidence, diagnosis or decomposition first.
 
 ## Wayfinder Invocation
 
@@ -50,11 +57,11 @@ multi_agent = true
 
 At dispatch time:
 
-1. Read the bounded `promptPath` and verify every `artifactPaths` entry is readable. Do not append controller history.
+1. Verify the bounded `promptPath` and all `artifactPaths` against their physical roots as specified in the dispatch contract. Read the prompt. Do not append controller history.
 2. Inspect the active `spawn_agent` schema. Discover available model overrides and context-fork values from that schema at use time.
 3. Map `contextPolicy: isolated` to `fork_turns: "none"`. Map `inherited` only when explicitly requested. If the active schema cannot express no-history isolation, report the reduced guarantee or use the caller's deterministic fallback.
 4. Use the requested role to form the bounded task name and pass the rendered prompt plus artifact paths. Do not substitute a phase handoff for a subagent dispatch.
-5. Preserve an explicit user model choice when it is advertised. Otherwise map the capability tier only to identifiers advertised by the active schema. If no valid mapping is available, omit the override, preserve the runtime default, and disclose the reduced guarantee.
+5. Apply [model selection](#model-selection). Check the active tool permits the requested model and context together before spawning.
 6. Realize `shared-checkout` in the current checkout, `read-only-review` through a read-only prompt plus post-dispatch Git-state verification, and `isolated-worktree` only through an available isolated-workspace mechanism.
 7. Report the operation used, actual context policy, model behavior, workspace realization, and any reduced guarantee.
 
@@ -79,78 +86,11 @@ BRANCH=$(git branch --show-current)
 
 See `using-git-worktrees` for submodule guards and workspace policy.
 
-## Automated Phase Handoff In Codex App
+## Fresh phases
 
-When automated fresh-session mode is selected and the effective Approval Policy
-accepts the artifact's Ready or Approved state, Codex may start the next phase
-in a fresh user-owned task if the user's request or durable Phase Mode authorizes
-task creation. First run `spa handoff prepare` from
-[phase-handoff.md](phase-handoff.md). Build the canonical prompt from the
-complete v2 envelope and returned `envelopeRevision`. Policy, goal, constraint
-source, Foundation receipt, and Brainstorming bindings remain outside the exact
-fifteen-field record.
-
-Use `create_thread` only. Never use `fork_thread` for phase handoff because a
-fork inherits conversation state and is not a fresh phase session.
-
-Before launch:
-
-1. Inspect the active `list_projects` and `create_thread` schemas rather than
-   assuming an older app shape.
-2. Select a saved project only when its resolved path equals `checkoutRoot`
-   exactly. Require the selected environment to guarantee that same existing
-   path. A generic request for a new worktree does not preserve an existing
-   linked or Codex-managed worktree and cannot satisfy `same-checkout`.
-3. Satisfy every item returned in `hostEvidenceRequired` through the active host.
-   Installed plugin inventory and local-plugin runtime binding cannot
-   be asserted through a CLI option. For `local-plugin-dir`, launch only if the
-   app or saved project configuration proves it will load the exact `pluginRoot`.
-4. Treat shared `handoff prepare` validation as current mechanical evidence;
-   never rewrite the envelope after it returns `envelopeRevision`.
-5. Pass the complete canonical prompt, including the v2 envelope, revision, and
-   receiver gate, to a new user-owned task. Omit model overrides unless the user
-   explicitly selected one and the active schema advertises it.
-
-When the current schema proves that a local project target resolves to the
-exact saved `checkoutRoot`, the request has this shape:
-
-```json
-{
-  "prompt": "<canonical prompt with complete handoff record and target-side gate>",
-  "target": {
-    "type": "project",
-    "projectId": "<exact-path projectId from list_projects>",
-    "environment": {
-      "type": "local"
-    }
-  }
-}
-```
-
-After `create_thread` succeeds, use the active task-wait/read surface to inspect
-the target's first output. It must acknowledge the v2 envelope and all fifteen
-record fields, run `spa handoff receive` against the unchanged
-`envelopeRevision`, satisfy receiver-side host evidence, and show the exact
-policy, goal/constraint binding, `checkoutRoot`, `branch`, `artifactPath`,
-`artifactRevision`, `foundationManifestPath`, `foundationRevision`, receipt,
-and envelope revision before `brainstorming`, `writing-plans`,
-`executing-plans`, or `subagent-driven-development` begins.
-If acknowledgement or target-side validation reports a mismatch, do not ask
-that task to continue. Report the failed handoff.
-
-If the installed receiver supports only v1 and the current artifact is Ready,
-do not launch: v1 accepts only genuinely Approved inputs. If no project path equals `checkoutRoot`, an exact linked/managed/detached
-workspace cannot be addressed, receipt affinity or local plugin affinity is not
-guaranteed, or the active API has no exact-path guarantee, use the safe fallback:
-decline automatic launch and provide the complete canonical prompt and handoff
-envelope unchanged with the specific missing proof. If the durable Phase Mode
-already permits same-session fallback, reread and validate the exact inputs and
-continue locally. Otherwise tell the user to open a new task in the exact
-checkout and stop. Never copy an ignored `docs/superpowers/**` artifact or receipt
-to make another checkout appear equivalent.
-
-On success, report the new task identity and emit the Codex App
-`created-thread` directive required by the host.
+Only when preparing or receiving a fresh phase, load
+[codex-handoff.md](codex-handoff.md) for launch, acknowledgement and fallback.
+Without proof of host affinity do not launch.
 
 ## Codex App Finishing
 

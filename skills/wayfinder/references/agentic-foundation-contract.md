@@ -447,9 +447,12 @@ The earlier entry remains byte-for-byte unchanged.
 **Readiness:** Ready for Brainstorming | Blocked
 **State:** Proposed | Ready | Designing | Planned | Implementing | Complete | Superseded
 **Brainstorming Prompt:** Use the brainstorming skill to design roadmap outcome
-OUT-001 from <absolute WAYFINDING.md path> at Agentic Foundation revision
-<exact policy-accepted revision>.
+OUT-001 from <absolute WAYFINDING.md path> using the supplied verified Foundation binding.
 ```
+
+ROADMAP.md participates in the Foundation revision. Keep the canonical prompt
+stable and pass the exact accepted revision alongside it at invocation. Never
+insert that revision into the roadmap or expand the stored text in transit.
 
 Outcome order expresses dependency order, not implementation steps. Each
 outcome is bounded enough for one coherent Design Spec and links every relevant

@@ -9,7 +9,7 @@ assignees: ""
 ## Environment
 
 - Codex client and version:
-- Selected model (intended: GPT-6 Astra):
+- Selected model (intended: GPT-6.3 Astra):
 - Plugin version:
 - Operating system:
 

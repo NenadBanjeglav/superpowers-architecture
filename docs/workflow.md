@@ -1,6 +1,6 @@
 # Workflow
 
-Superpowers Architecture is a Codex-only plugin optimized for GPT-6 Astra.
+Superpowers Architecture is a Codex-only plugin optimized for GPT-6.3 Astra.
 It separates **Approval Policy** from **Phase Mode**.
 
 - Approval Policy controls whether exact internally reviewed Ready artifacts can
@@ -9,12 +9,15 @@ It separates **Approval Policy** from **Phase Mode**.
 - Phase Mode controls whether progression uses a genuinely fresh user-owned
   same-checkout task or continues after a same-session disk reread.
 
-The stage-aware workflow described here is included in 0.7.0. Its
-[verification status](runtime-support.md#070-verification-status) separates
-source behavior from installed-host delivery; the remaining runtime limits
-are not repaired by the workflow changes.
+This guide describes the unreleased 0.8.0 candidate. See
+[Runtime Support](runtime-support.md) for installed-host limits.
 
 ## Entry and Existing Projects
+
+Use `improve-codebase-architecture` for read-only architecture analysis and
+`requesting-code-review` for implementation review. Answer explanations directly.
+An established project can start a bounded feature with `brainstorming` even
+without a Foundation. Validate the explicit absence of Foundation inputs.
 
 Every fresh, resumed, or compacted controller reads the applicable instruction
 chain and resolves policy before phase checks. Active legacy Superpowers
@@ -32,7 +35,7 @@ inputs remain valid. No migration-approval prompt is used.
 
 ## 0. Wayfinder
 
-Use `wayfinder` for greenfield inception, a missing Agentic Foundation, or
+Use `wayfinder` for greenfield inception, requested Foundation setup or
 project-wide reorientation. It is documentation-only.
 
 Wayfinder establishes or resumes the Root Router, compact dashboard,
@@ -41,6 +44,10 @@ immutable Decision Ledger, traceable roadmap, Approval Policy, and Phase Mode.
 It runs exact Foundation review. Autonomous repairs findings, marks the exact
 revision Ready, and progresses. Review-gated presents one readable package and
 records Approved only after a clear user response.
+
+Keep the roadmap prompt stable with the outcome ID and absolute manifest path.
+Supply the verified Foundation revision separately at handoff or same-session
+entry. Embedding it in the roadmap would change the revision.
 
 ## 1. Brainstorming
 
@@ -108,6 +115,11 @@ Implementation validates the exact plan, source spec, and optional
 Foundation/receipt before codebase inspection. New SDD task briefs and review
 packages carry an exact v2 policy/dependency binding and reject stale inputs.
 
+Use the [controller command table](../skills/subagent-driven-development/references/controller-details.md).
+Pass a fresh ignored output third and the binding fourth. Check the bound flag,
+policy, path and full embedded identity before dispatch. Legacy calls cannot
+replace standalone binding files.
+
 Progress reads and completions require that same binding through `--binding
 BINDING_FILE`. Ledgers under `.superpowers/sdd/progress/` belong to an exact
 physical plan path and canonical revision. A successor plan starts empty.
@@ -122,6 +134,12 @@ Architecture Conformance, and a whole-branch review. Under Autonomous, in-scope
 code, test, docs, design, plan, and review repairs continue without a routine
 human gate. A changed goal, weakened acceptance criterion, safety boundary, or
 unauthorized external action still requires the appropriate user decision.
+
+Resolve policy and rubric paths from the verified plugin and work inputs from
+the physical checkout. Workers implement their allocated requirements and
+global constraints while preserving unrelated staging. Reviewers check exact
+ranges, pending patches and digests, and follow specific risks into unchanged
+callers or helpers.
 
 Generated `docs/superpowers/**` state remains ignored and unstaged unless the
 user explicitly requests committing it.
@@ -148,6 +166,11 @@ Automated fresh-session mode uses
 goal, raw-byte constraint source, exact fifteen-field record, Foundation
 receipt, and Brainstorming outcome/prompt. The record uses
 `artifactRevision`, not a false approval label.
+
+Resolve physical paths before authoring, including exact Windows casing.
+For planning, the spec is the phase artifact. Its separate source-spec pair
+is absent. Put the Foundation manifest and result revision inside the record,
+with the application receipt outside it. Generic plans use absent bindings.
 
 Shared prepare/receive operations validate local mechanics. The runtime must
 still prove installed plugin inventory, exact saved-checkout targeting, and

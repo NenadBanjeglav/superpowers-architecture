@@ -23,13 +23,22 @@ function extractStartupContract(skillText, skillPath) {
   return contract;
 }
 
-function buildEnvelope(additionalContext) {
+function serializeEnvelope(additionalContext) {
   return `${JSON.stringify({
     hookSpecificOutput: {
       hookEventName: 'SessionStart',
       additionalContext,
     },
   })}\n`;
+}
+
+function buildEnvelope(additionalContext) {
+  // Include the JSON escaping, host wrapper and trailing newline in the limit.
+  const output = serializeEnvelope(additionalContext);
+  if (output.length <= 4000) return output;
+  return serializeEnvelope(
+    'Superpowers Architecture degraded mode: startup context exceeds 4,000 characters. Manually load and follow using-superpowers before any action. Verify required capabilities before running helpers or phase handoffs.',
+  );
 }
 
 export async function renderStartupContext({ host, pluginRoot, degradedReason } = {}) {

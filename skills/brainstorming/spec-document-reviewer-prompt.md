@@ -1,7 +1,11 @@
 # Spec and Design Change Set Reviewer Prompt Template
 
 Use this template to dispatch an isolated advisory document reviewer through
-the host-neutral dispatch action.
+the [dispatch contract](../using-superpowers/references/dispatch-contract.md).
+Resolve policy and rubric from the verified plugin, work inputs and selection
+owner from the physical project checkout. Include applicable evidence files.
+Only for a first Draft without an owner, omit that path and state the
+proposed selection in the prompt.
 
 **Purpose:** Verify that the exact Draft Design Spec is complete and ready for
 progression under its Approval Policy. For a Foundation-backed spec, also verify that the exact candidate
@@ -23,6 +27,8 @@ request shape. For a generic spec, issue:
   "promptPath": "[PROMPT_FILE]",
   "artifactPaths": [
     "[ABSOLUTE_SPEC_FILE_PATH]",
+    "[PRODUCT_EVOLUTION_FILE]",
+    "[CURRENT_OWNER_FILE]",
     "[CONFORMANCE_RUBRIC_FILE]"
   ],
   "workspacePolicy": "read-only-review"
@@ -39,6 +45,8 @@ For a Foundation-backed spec, issue:
   "promptPath": "[PROMPT_FILE]",
   "artifactPaths": [
     "[ABSOLUTE_SPEC_FILE_PATH]",
+    "[PRODUCT_EVOLUTION_FILE]",
+    "[CURRENT_OWNER_FILE]",
     "[CONFORMANCE_RUBRIC_FILE]",
     "[ABSOLUTE_FOUNDATION_MANIFEST]",
     "[ABSOLUTE_CANDIDATE_JSON]",
@@ -67,9 +75,9 @@ Readable review: [ABSOLUTE_DESIGN_CHANGE_SET_REPORT_OR_NONE]
 Prospective Foundation revision: [PROSPECTIVE_FOUNDATION_REVISION_OR_NONE]
 Approval Policy: [APPROVAL_POLICY]
 
-Read skills/using-superpowers/references/product-evolution.md and the existing
-authoritative work/outcome selection owner. Follow cited consumer/authority
-evidence rather than treating headings or asserted values as proof.
+Read [PRODUCT_EVOLUTION_FILE] and [CURRENT_OWNER_FILE]. Check proposed
+selection for a first Draft with no owner. Verify consumer and authority
+evidence at its source.
 
 ## What to Check
 
@@ -113,7 +121,7 @@ gaps block readiness; an advisory finding alone cannot retire an obligation.
 Check the proposed post-acceptance selection at a quiescent boundary; a Draft
 proposal does not need to be selected yet and Ready alone never selects it.
 
-Return only `Ready for progression`, `Ready for user review`, or `Issues found`.
+Report each applicable rubric line with evidence. Use one status below.
 Use progression only for Autonomous and user review only for Review-gated.
 Never write Approved or mutate lifecycle metadata; reviewers are advisory and
 never approve an artifact or Design Change Set.
@@ -134,4 +142,4 @@ never approve an artifact or Design Change Set.
 ```
 
 `[CONFORMANCE_RUBRIC_FILE]` is the absolute path to
-`codebase-design/ARCHITECTURE-CONFORMANCE.md`.
+`skills/codebase-design/ARCHITECTURE-CONFORMANCE.md` in the plugin.

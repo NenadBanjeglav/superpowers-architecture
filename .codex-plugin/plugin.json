@@ -1,7 +1,7 @@
 {
   "name": "superpowers-architecture",
-  "version": "0.7.1",
-  "description": "Architecture-first Superpowers for Codex and GPT-6 Astra: stage-aware design, evidence-gated compatibility, reversible decisions, TDD, and subtractive review.",
+  "version": "0.8.0",
+  "description": "Architecture-first Superpowers for Codex and GPT-6.3 Astra with stage-aware design, exact task bindings, TDD and evidence-based review.",
   "author": {
     "name": "Nenad Banjeglav"
   },
@@ -15,7 +15,7 @@
     "tdd",
     "developer-tools",
     "codex-plugin",
-    "gpt-6-astra",
+    "astra",
     "stage-aware",
     "subtractive-design"
   ],
@@ -23,8 +23,8 @@
   "hooks": "./hooks/hooks-codex.json",
   "interface": {
     "displayName": "Superpowers Architecture",
-    "shortDescription": "Architecture-first Superpowers for Codex and GPT-6 Astra",
-    "longDescription": "Take a project from foundation through design, planning, implementation, review, and verification in Codex, optimized for GPT-6 Astra. Match durability and compatibility to evidenced consumers and data obligations. Prefer reversible choices, explicitly retire obsolete requirements through immutable artifact successors, classify tests by active contract, and review complexity budgets and temporary-code sunsets. All 16 skills, architecture phases, TDD, and reviews remain. Autonomous is the default; Review-gated is an explicit opt-in. Invoke using-superpowers explicitly; automatic startup and complete installed-host flows remain unverified.",
+    "shortDescription": "Architecture-first Superpowers for Codex and GPT-6.3 Astra",
+    "longDescription": "Use all 16 skills to take a project from architecture and design through planning, implementation, review and verification in Codex. Optimized for GPT-6.3 Astra. Match compatibility to real consumers, favor reversible changes and retire obsolete requirements through reviewed successors. Workers follow one task and global constraints. Reviewers check exact changes and relevant dependencies. Autonomous is the default. Review-gated is opt-in. Invoke using-superpowers explicitly because automatic startup and complete installed workflows remain unverified.",
     "developerName": "Nenad Banjeglav",
     "category": "Coding",
     "capabilities": [
@@ -35,7 +35,7 @@
     "defaultPrompt": [
       "Use wayfinder to establish my project foundation, maturity, data durability, and reset authority.",
       "Use brainstorming to design one bounded outcome with the simplest reversible option, then implement and verify it.",
-      "Review my codebase architecture, identify current consumers, and recommend what can be simplified or removed."
+      "Use improve-codebase-architecture to identify current consumers and recommend what to simplify or remove."
     ],
     "websiteURL": "https://github.com/NenadBanjeglav/superpowers-architecture",
     "brandColor": "#2563EB",

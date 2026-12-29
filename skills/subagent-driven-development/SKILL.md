@@ -57,8 +57,9 @@ budget slice and sunset obligations in each task's context.
 1. Inspect the plan for conflicts before the first task. Bind the task's exact
    requirements, global constraints, architecture, and v2 SDD input.
 2. Record the task base commit before dispatch. Generate its bound task brief
-   through the shared operation; provide its path, required interfaces from prior
-   tasks, exact bindings, and a report path.
+   through the shared operation. Apply the controller-details generation checks
+   before dispatch. Provide required interfaces from prior tasks, the brief
+   path, exact bindings and a report path.
 3. Use [implementer-prompt.md](implementer-prompt.md) and
    [dispatch-contract.md](../using-superpowers/references/dispatch-contract.md).
    Request isolated context; writers use the current checkout sequentially.
@@ -66,7 +67,10 @@ budget slice and sunset obligations in each task's context.
    owns concrete identifiers and capability discovery.
 4. The implementer uses TDD, verifies, self-reviews, and reports status plus exact
    changes and evidence. Resolve concerns before review.
-5. Generate the full base-to-head bound review package. Use
+5. For a committed range generate the full bound review package. Include
+   every pending change separately as an immutable patch with its digest.
+   For pending-only work use the verified task base, patch and digest alone
+   as change evidence. Skip range generation until there are commits. Use
    [task-reviewer-prompt.md](task-reviewer-prompt.md) for isolated read-only
    review of spec compliance, conformance, and quality. Require all verdicts.
 6. Follow `requesting-code-review` for coverage, adjudication, and re-review.
@@ -74,10 +78,11 @@ budget slice and sunset obligations in each task's context.
    progression. Resolve each cannot-verify item with controller evidence or a
    repair. Track Minor findings for final triage.
 7. Inspect staged paths before commits; keep `docs/superpowers/**` and local-only
-   instructions unstaged unless explicitly requested. Record the completed
-   task's base/head and clean review through the shared progress operation with
-   the same exact binding. Base must be an ancestor of head with a nonzero commit
-   range; never invent a commit or review to satisfy this check.
+   instructions unstaged unless explicitly requested. Verify the actual
+   commit matches reviewed bytes or re-review changed coverage. Record the
+   task's base/head and clean review through the shared progress operation
+   with the same exact binding. Base must be an ancestor of head with a
+   nonzero commit range. Never invent a commit or review to satisfy this check.
 
 Do not pass accumulated controller history, pre-judge findings, or run multiple
 writers in one checkout. Read-only restrictions must be enforced by the host or

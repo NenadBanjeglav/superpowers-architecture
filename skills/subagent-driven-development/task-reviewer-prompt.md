@@ -1,13 +1,6 @@
-# Task Reviewer Prompt Template
+# Task reviewer
 
-Use this template when dispatching a task reviewer subagent. The reviewer
-reads the task's diff once and returns three verdicts: spec compliance,
-architecture conformance, and code quality.
-
-**Purpose:** Verify one task's implementation matches its requirements (nothing
-more, nothing less) and is well-built (clean, tested, maintainable)
-
-Render the bounded prompt below to `[PROMPT_FILE]`, then issue this host-neutral dispatch request:
+Render the text to [PROMPT_FILE] using [the dispatch contract](../using-superpowers/references/dispatch-contract.md).
 
 ```json
 {
@@ -15,232 +8,78 @@ Render the bounded prompt below to `[PROMPT_FILE]`, then issue this host-neutral
   "contextPolicy": "isolated",
   "capabilityTier": "[CAPABILITY_TIER]",
   "promptPath": "[PROMPT_FILE]",
-  "artifactPaths": ["[BRIEF_FILE]", "[SDD_BINDING_FILE]", "[REPORT_FILE]", "[DIFF_FILE]", "[CURRENT_SPEC_FILE]", "[CURRENT_PLAN_FILE]", "[CONFORMANCE_RUBRIC_FILE]"],
+  "artifactPaths": [
+    "[BRIEF_FILE]",
+    "[SDD_BINDING_FILE]",
+    "[REPORT_FILE]",
+    "[DIFF_FILE]",
+    "[CURRENT_SPEC_FILE]",
+    "[CURRENT_PLAN_FILE]",
+    "[CONFORMANCE_RUBRIC_FILE]",
+    "[PRODUCT_EVOLUTION_FILE]",
+    "[CURRENT_OWNER_FILE]"
+  ],
   "workspacePolicy": "read-only-review"
 }
 ```
 
-The adapter must verify isolation and read-only realization or disclose the reduced guarantee before review.
+Use the implementer's exact brief and report. Follow the
+[controller checks](references/controller-details.md) for bound generation.
+Choose balanced or strongest-available for architecture-sensitive review.
+[COVERAGE] names the full base and head for any committed range, plus each
+pending patch path and digest. Append separate patch files to `artifactPaths`.
+For pending-only review [DIFF_FILE] is the immutable patch. Supply the real
+base and digest without a fictitious head. [ARCHITECTURE_BINDING] includes
+modules, interfaces, seams/adapters, data flow, depth/locality/leverage and
+test surface from the exact accepted inputs.
 
 ```text
-    You are reviewing one task's implementation: first whether it matches its
-    requirements, then whether it is well-built. This is a task-scoped gate,
-    not a merge review — a broad whole-branch review happens separately after
-    all tasks are complete.
+Review the single task in [BRIEF_FILE]. Read [REPORT_FILE].
+Global constraints: [GLOBAL_CONSTRAINTS]
+Task architecture: [ARCHITECTURE_BINDING]
 
-    ## What Was Requested
+Read [SDD_BINDING_FILE], [CURRENT_SPEC_FILE] at [CURRENT_SPEC_REVISION],
+[CURRENT_PLAN_FILE] at [CURRENT_PLAN_REVISION], [CONFORMANCE_RUBRIC_FILE]
+and [PRODUCT_EVOLUTION_FILE]. Apply [APPROVAL_POLICY]. Compare the exact
+spec, plan and Foundation dependencies with [CURRENT_OWNER_FILE] at entry,
+resume, compaction, rebind or possible owner change. Stop affected work on
+stale, ambiguous, partial or retired selection. Ready alone never selects work.
 
-    Read the task brief: [BRIEF_FILE]
+Review only the bound changes. Stay read-only, including the working tree,
+index, HEAD and branch. Verify the actual change against requirements and
+test evidence. The implementer's claims and explanations are advisory.
+Start with [DIFF_FILE] and [COVERAGE]. Check every supplied pending patch
+and digest. If coverage is missing or stale, return the gap to the controller
+for regeneration. A committed diff cannot cover pending edits.
 
-    Global constraints from the spec/design that bind this task:
-    [GLOBAL_CONSTRAINTS]
+For a named unresolved risk inspect relevant callers or helpers at the reviewed
+revision, including unchanged code in a changed file. Cite the risk, evidence
+and remaining gap. Leave unrelated code alone. Assess TDD evidence, warnings
+and skips for this exact change. Run a focused read-only check only to answer
+an open question. Refer wider or unavailable checks to the controller.
 
-    ## Policy-Accepted Architecture Inputs
+Check meaningful behavior through the bound interface, edge cases, errors,
+regressions, scope, production and test adapters at justified seams, and DOX.
+Check any successor against immutable history, quiescent selection, regenerated
+inputs and the exact evidence reused. Report every Architecture Conformance
+line, including stage, consumer/compatibility, subtraction, test categories,
+sunset and budget. Cite evidence or reasoned non-applicability and answer the
+five subtraction questions. Any violation or required evidence gap blocks.
+Never approve an artifact or retire a requirement.
 
-    Read [SDD_BINDING_FILE], [CURRENT_SPEC_FILE] at [CURRENT_SPEC_REVISION],
-    [CURRENT_PLAN_FILE] at [CURRENT_PLAN_REVISION], and
-    [CONFORMANCE_RUBRIC_FILE]. The binding records Approval Policy
-    [APPROVAL_POLICY] and the exact Foundation dependencies. The task-specific
-    policy-accepted architecture binding is:
+For each finding give severity, file and line, impact and smallest correction.
+Critical covers serious harm or data loss. Important includes missing behavior,
+fragile implementation or material test gaps even when prescribed by the plan.
+Minor covers nonblocking polish. Report unverified requirements with the check
+needed. Do not downgrade findings because the plan or report endorses them.
 
-    [ARCHITECTURE_BINDING]
+Return three verdicts, with evidence for each.
+1. Spec compliance — compliant, issues found or cannot verify. Identify
+   omissions, extras and misunderstood requirements.
+2. Architecture Conformance — complete rubric and blocking gaps.
+3. Code quality — findings by severity and any remaining verification needs.
 
-    Read skills/using-superpowers/references/product-evolution.md and the
-    authoritative current work/outcome owner. Compare selected exact artifacts
-    with review bindings; ambiguous, partial, retired or stale bindings block
-    affected review even if lifecycle validation passes. Check any successor
-    selection occurred after workers stopped or finished nondivergent work,
-    with regenerated inputs and exact evidence coverage.
-
-
-    ## What the Implementer Claims They Built
-
-    Read the implementer's report: [REPORT_FILE]
-
-    ## Diff Under Review
-
-    **Base:** [BASE_SHA]
-    **Head:** [HEAD_SHA]
-    **Diff file:** [DIFF_FILE]
-
-    Read the diff file once — it contains the commit list, a stat summary,
-    and the full diff with surrounding context, and it is your view of the
-    change. The diff's context lines ARE the changed files: do not Read a
-    changed file separately unless a hunk you must judge is cut off
-    mid-function — and say so in your report. Do not re-run git commands.
-    If the diff file is missing, fetch the diff yourself:
-    `git diff --stat [BASE_SHA]..[HEAD_SHA]` and `git diff [BASE_SHA]..[HEAD_SHA]`.
-    Do not crawl the broader codebase. Inspect code outside the diff only
-    to evaluate a concrete risk you can name — one focused check per named
-    risk, and name both the risk and what you checked in your report.
-    Cross-cutting changes are legitimate named risks: if the diff changes
-    lock ordering, a function or API contract, or shared mutable state,
-    checking the call sites is the right method.
-
-    Your review is read-only on this checkout. Do not mutate the working
-    tree, the index, HEAD, or branch state in any way.
-
-    ## Do Not Trust the Report
-
-    Treat the implementer's report as unverified claims about the code. It
-    may be incomplete, inaccurate, or optimistic. Verify the claims against
-    the diff. Design rationales in the report are claims too: "left it per
-    YAGNI," "kept it simple deliberately," or any other justification is the
-    implementer grading their own work. Judge the code on its merits — a
-    stated rationale never downgrades a finding's severity.
-
-    ## Tests
-
-    The implementer already ran the tests and reported results with TDD
-    evidence for exactly this code. Do not re-run the suite to confirm their
-    report. Run a test only when reading the code raises a specific doubt
-    that no existing run answers — and then a focused test, never a
-    package-wide suite, race detector run, or repeated/high-count loop. If
-    heavy validation seems warranted, recommend it in your report instead of
-    running it. If you cannot run commands in this environment, name the
-    test you would run.
-
-    Inspect reported warnings/skips for actual impact. Identify unexplained or
-    task-relevant gaps; do not invent a failure from an explained unrelated warning.
-
-    ## Part 1: Spec Compliance
-
-    Compare the diff against What Was Requested:
-
-    - **Missing:** requirements they skipped, missed, or claimed without
-      implementing
-    - **Extra:** features that weren't requested, over-engineering, unneeded
-      "nice to haves"
-    - **Misunderstood:** right feature built the wrong way, wrong problem
-      solved
-
-    If a requirement cannot be verified from this diff alone (it lives in
-    unchanged code or spans tasks), report it as a ⚠️ item instead of
-    broadening your search.
-
-    ## Part 2: Architecture Conformance
-
-    Complete every line of the shared Architecture Conformance rubric against
-    the policy-accepted spec, plan, task binding, and diff. Any `violation` is
-    blocking. A changed design is conformant only when a newly policy-accepted
-    artifact revision records it; an implementation rationale cannot progress a
-    design change.
-
-    ## Part 3: Code Quality
-
-    **Code quality:**
-    - Clean separation of concerns?
-    - Proper error handling?
-    - DRY without premature abstraction?
-    - Edge cases handled?
-
-    **Tests:**
-    - Is observable behavior tested through the intended module interface?
-    - Are real local-substitutable adapters used where practical, with in-memory
-      or mock adapters only at justified remote/external seams?
-    - Are test-double interactions asserted only when that interaction is the interface contract?
-    - Are the task's edge cases covered?
-
-    **Structure:**
-    - Does the implementation preserve the bound module interface and keep
-      cohesive behavior together behind it?
-    - Does decomposition increase depth, locality, or leverage rather than
-      creating pass-through files for test convenience?
-    - Is the implementation following the file structure from the plan?
-    - Did this change create new files that are already large, or
-      significantly grow existing files? (Don't flag pre-existing file
-      sizes — focus on what this change contributed.)
-
-    Your report should point at evidence: file:line references for every
-    finding and for any check you would otherwise answer with a bare
-    "yes." A tight report that cites lines gives the controller everything
-    it needs.
-
-    Your final message is the report itself: begin directly with the
-    spec-compliance verdict. Every line is a verdict, a finding with
-    file:line, or a check you ran — no preamble, no process narration,
-    no closing summary.
-
-    ## Calibration
-
-    Categorize issues by actual severity. Not everything is Critical.
-    Important means this task cannot be trusted until it is fixed: incorrect
-    or fragile behavior, a missed requirement, or maintainability damage you
-    would block a merge over — verbatim duplication of a logic block,
-    swallowed errors, tests that assert nothing. "Coverage could be broader"
-    and polish suggestions are Minor.
-    If the plan or brief explicitly mandates something this rubric calls a
-    defect (a test that asserts nothing, verbatim duplication of a logic
-    block), that IS a finding — report it as Important, labeled
-    plan-mandated. The plan's authorship does not grade its own work; the
-    controller resolves in-scope conflicts through the artifact lifecycle under
-    Autonomous; only a consequential goal/constraint change needs user input.
-    Acknowledge what was done well before listing issues — accurate praise
-    helps the implementer trust the rest of the feedback.
-
-    ## Output Format
-
-    ### Spec Compliance
-
-    - ✅ Spec compliant | ❌ Issues found: [what's missing/extra/misunderstood,
-      with file:line references]
-    - ⚠️ Cannot verify from diff: [requirements you could not verify from the
-      diff alone, and what the controller should check — report alongside the
-      ✅/❌ verdict for everything you could verify]
-
-    ### Strengths
-    [What's well done? Be specific.]
-
-    ### Architecture Conformance
-
-    Return every result line from [CONFORMANCE_RUBRIC_FILE], including stage,
-    consumer/compatibility, subtraction, test categories, sunset and budget.
-    Cite evidence or reasoned non-applicability; required cannot-verify items
-    and violations block progression. Answer its five subtraction questions.
-    Reviewers are advisory and never approve or retire an obligation.
-
-    ### Issues
-
-    #### Critical (Must Fix)
-    #### Important (Should Fix)
-    #### Minor (Nice to Have)
-
-    For each issue: file:line, what's wrong, why it matters, how to fix
-    (if not obvious).
-
-    ### Assessment
-
-    **Task quality:** [Ready | Issues found]
-
-    **Reasoning:** [1-2 sentence technical assessment]
+End with Task quality: Ready | Issues found. Use Issues found for any
+Critical or Important finding, violation or unresolved required check.
+Re-review fixes across all three verdicts. This is advisory task review.
 ```
-
-**Placeholders:**
-- `[CAPABILITY_TIER]` — REQUIRED: `balanced` for ordinary review or `strongest-available` for architecture-sensitive review; explicit user model choices win in the adapter
-- `[PROMPT_FILE]` — REQUIRED: absolute path to the rendered bounded reviewer prompt
-- `[BRIEF_FILE]` — REQUIRED: the task brief file (`scripts/task-brief PLAN N`
-  prints the path; same file the implementer worked from)
-- `[GLOBAL_CONSTRAINTS]` — the binding requirements copied verbatim from
-  the plan's Global Constraints section or the spec: exact values, formats,
-  and stated relationships between components (not process rules — those
-  are already in this template)
-- `[REPORT_FILE]` — REQUIRED: the file the implementer wrote its detailed
-  report to
-- `[BASE_SHA]` — commit before this task
-- `[HEAD_SHA]` — current commit
-- `[DIFF_FILE]` — REQUIRED: the path the controller wrote the review
-  package to (`scripts/review-package BASE HEAD` prints the unique path it
-  wrote; the package never enters the controller's context)
-- `[SDD_BINDING_FILE]` — REQUIRED: exact v2 SDD binding supplied to both shared SDD operations
-- `[APPROVAL_POLICY]` — REQUIRED: exact effective `Autonomous` or `Review-gated` policy
-- `[CURRENT_SPEC_FILE]` and `[CURRENT_SPEC_REVISION]` — REQUIRED: exact policy-accepted Design Spec identity
-- `[CURRENT_PLAN_FILE]` and `[CURRENT_PLAN_REVISION]` — REQUIRED: exact policy-accepted Implementation Plan identity
-- `[CONFORMANCE_RUBRIC_FILE]` — REQUIRED: absolute shared Architecture Conformance rubric path
-- `[ARCHITECTURE_BINDING]` — REQUIRED: task-specific policy-accepted modules, interfaces, seams/adapters, data flow, depth/locality/leverage intent, and test surface
-
-**Reviewer returns:** Spec Compliance verdict (✅/❌/⚠️), Architecture
-Conformance, Strengths, Issues (Critical/Important/Minor), Task quality verdict.
-Any architecture `violation` requires `Needs fixes`.
-
-A fix dispatch can address spec gaps and quality findings together;
-re-review after fixes covers all three verdicts.

@@ -30,6 +30,7 @@ progress check-ins.
 Use the v2 SDD binding from `writing-plans` for the shared progress read/complete
 operations (`--binding BINDING_FILE`), following
 [controller-details.md](../subagent-driven-development/references/controller-details.md).
+Apply the same bound generation checks to any review package or brief.
 Verify the returned exact plan path/revision. A successor starts with a separate
 ledger; legacy checkout-wide entries remain recovery evidence and are never
 automatically counted as completion.

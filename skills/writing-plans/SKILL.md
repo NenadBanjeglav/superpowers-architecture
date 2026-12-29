@@ -95,7 +95,10 @@ review and Foundation application. Stop divergent workers first and regenerate
 task/review inputs; compare selection again on resume or possible owner change.
 Use the Foundation lifecycle's receipt-safe selection sequence when applicable.
 
-New SDD consumers create one ignored JSON binding:
+Both execution paths create one ignored JSON binding. Resolve the checkout and
+input files to their exact physical spelling before authoring paths, including
+Windows directory casing. Reject links and foreign paths. Never rewrite a
+received binding or accepted document to fix a mismatch.
 
 ```json
 {

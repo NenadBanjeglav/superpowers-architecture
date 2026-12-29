@@ -23,9 +23,11 @@ four Foundation base/result/manifest/receipt fields (all `none` for generic
 work), global constraints, task or whole-branch architecture, and
 [Architecture Conformance](../codebase-design/ARCHITECTURE-CONFORMANCE.md).
 
-Use the bound shared SDD review-package operation when reviewing committed
-ranges in that workflow. Hand reviewers file paths for the requirements, diff,
-test report, and bindings rather than controller history.
+For committed SDD ranges apply the [bound generation checks](../subagent-driven-development/references/controller-details.md).
+Supply requirements, bindings, test report and complete change evidence.
+Include pending patch paths and digests in the request when present. For a
+pending-only review use the verified base and patch digest, without inventing
+a commit range. Return missing or stale packages to the controller.
 
 For task reviews use
 [task-reviewer-prompt.md](../subagent-driven-development/task-reviewer-prompt.md);
@@ -47,7 +49,8 @@ Simplify/Replace/Defer/Revise checkpoint before divergent repairs.
 ## Review and Repair
 
 Require spec compliance, every Architecture Conformance result, and code quality.
-Reviewers judge the actual diff and may inspect related code for a named risk.
+Start with the change evidence. Inspect relevant helpers or callers at the
+reviewed revision for named risks, including unchanged code in changed files.
 Do not pre-rate findings, tell reviewers what not to flag, or request an unchanged
 suite rerun without a specific unanswered concern.
 

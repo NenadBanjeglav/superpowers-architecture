@@ -1,7 +1,9 @@
 # Plan Document Reviewer Prompt Template
 
 Use this template to dispatch an isolated advisory document reviewer through
-the host-neutral dispatch action.
+the [dispatch contract](../using-superpowers/references/dispatch-contract.md).
+Resolve policy and rubric from the verified plugin, work inputs and selection
+owner from the physical project checkout. Include applicable evidence files.
 
 **Purpose:** Verify the Draft plan is complete, binds the exact policy-accepted source
 spec and exact Foundation base/result/application-receipt evidence, and has
@@ -22,6 +24,8 @@ request shape. For a generic plan, issue:
   "artifactPaths": [
     "[ABSOLUTE_PLAN_FILE_PATH]",
     "[ABSOLUTE_SPEC_FILE_PATH]",
+    "[PRODUCT_EVOLUTION_FILE]",
+    "[CURRENT_OWNER_FILE]",
     "[CONFORMANCE_RUBRIC_FILE]"
   ],
   "workspacePolicy": "read-only-review"
@@ -41,6 +45,8 @@ For a Foundation-backed plan, issue:
     "[ABSOLUTE_SPEC_FILE_PATH]",
     "[ABSOLUTE_FOUNDATION_MANIFEST]",
     "[ABSOLUTE_FOUNDATION_APPLICATION_RECEIPT]",
+    "[PRODUCT_EVOLUTION_FILE]",
+    "[CURRENT_OWNER_FILE]",
     "[CONFORMANCE_RUBRIC_FILE]"
   ],
   "workspacePolicy": "read-only-review"
@@ -65,9 +71,8 @@ Foundation Application Receipt: [ABSOLUTE_FOUNDATION_APPLICATION_RECEIPT_OR_NONE
 Architecture rubric: [CONFORMANCE_RUBRIC_FILE]
 Approval Policy: [APPROVAL_POLICY]
 
-Read skills/using-superpowers/references/product-evolution.md and the existing
-authoritative work/outcome selection owner; compare it with the exact source
-spec and the proposed compatible plan selection after acceptance.
+Read [PRODUCT_EVOLUTION_FILE] and [CURRENT_OWNER_FILE]. Check the selected
+spec and proposed compatible plan selection after acceptance.
 
 ## What to Check
 
@@ -99,7 +104,7 @@ evidence: satisfied, violation or cannot verify, including reasoned
 non-applicability. Required gaps block readiness. Follow evidence sources;
 headings and lifecycle hashes cannot prove authority or current selection.
 
-Return only `Ready for progression`, `Ready for user review`, or `Issues found`.
+Report each applicable rubric line with evidence. Use one status below.
 Use progression only for Autonomous and user review only for Review-gated.
 Never write Approved or mutate lifecycle metadata; reviewers are advisory and
 never approve an artifact.
@@ -120,4 +125,4 @@ never approve an artifact.
 ```
 
 `[CONFORMANCE_RUBRIC_FILE]` is the absolute path to
-`codebase-design/ARCHITECTURE-CONFORMANCE.md`.
+`skills/codebase-design/ARCHITECTURE-CONFORMANCE.md` in the plugin.

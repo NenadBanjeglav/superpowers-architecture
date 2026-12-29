@@ -1,23 +1,24 @@
 # Installation
 
-Install the complete **Codex plugin**, optimized for GPT-6 Astra. GitHub hosts
-its source and releases; it is not a second standalone-skill channel. Claude
-and skills.sh installations are no longer supported. npm is unsupported and
-package.json remains private tooling metadata.
+Install the complete **Codex plugin**, optimized for GPT-6.3 Astra in
+the unreleased 0.8.0 candidate. GitHub hosts source and releases. Claude,
+skills.sh and npm installation are unsupported. The private package.json
+contains tooling metadata.
 
 ## Requirements
 
 - Node.js 20 or newer on the execution environment's PATH.
 - Codex plugin and hook support in the client being used.
-- GPT-6 Astra selected in Codex for the intended model behavior.
+- Select GPT-6.3 Astra for 0.8.0. Published 0.7.1 targeted GPT-6 Astra.
 
-Plugin metadata does not force a model. The runtime adapter preserves an explicit
-Astra choice for all workers/reviewers and reports an unavailable choice rather
-than silently substituting.
+Select the model in Codex. The 0.8.0 adapter preserves an explicit choice for
+every worker, reviewer and retry. If it cannot verify the selection it withholds
+dispatch and reports the mismatch.
 
 ## Released Package
 
-Register the repository marketplace and install its single root plugin:
+These commands install published **0.7.1**. For 0.8.0 use
+[Local Development](#local-development) with a candidate checkout.
 
 ```sh
 codex plugin marketplace add NenadBanjeglav/superpowers-architecture --ref v0.7.1
@@ -63,9 +64,9 @@ Repeat the invocation after resuming, clearing, or compacting context.
 
 The prior 0.6.0 Windows checks discovered all 16 skills but did not deliver
 startup instructions automatically, even after hook trust and an app restart.
-Version 0.7.1 does not change that hook implementation. Manual invocation remains
-the workaround; automatic context recovery and complete installed workflows
-remain unverified. See [0.7.1 verification status](runtime-support.md#071-verification-status).
+Manual invocation remains the workaround. Automatic startup, context recovery
+and complete installed workflows remain unverified for 0.7.1 and 0.8.0.
+See [Runtime Support](runtime-support.md).
 
 ## Startup Hook Trust
 
@@ -82,7 +83,9 @@ Node are available. Do not recover by copying individual skills.
 
 ## Local Development
 
-Clone the source, then register the checkout itself as the marketplace:
+For a candidate, start inside the exact checkout containing that version and
+run just the two plugin commands below. To start from GitHub's default branch,
+include the clone and directory change.
 
 ```sh
 git clone https://github.com/NenadBanjeglav/superpowers-architecture.git
@@ -120,6 +123,9 @@ session. Do not manually patch installed cache files.
   bound inputs, file aliases and unsafe workspace metadata. It also rejects
   foreign-checkout inputs and Foundation absence that contradicts the source spec.
   Valid generation, regeneration and existing v1/v2 formats remain supported.
+- **0.8.0 candidate progress** requires the exact v2 binding for reads and
+  completion. Preserve legacy ledgers as manual evidence. Regenerate briefs
+  and review packages against the selected plan. See [Implementation](workflow.md#3-implementation).
 - **Old handoff:** `skills-install` is rejected without rewriting its envelope.
   Recreate the handoff from validated current artifacts using `installed` or
   `local-plugin-dir`, both referring to the complete Codex package. A Ready

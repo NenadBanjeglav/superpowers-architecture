@@ -13,27 +13,23 @@ hierarchies without loading unrelated subtrees.
 
 ## Routing
 
+Honor explicit skill requests and their prerequisites. Route by intent first.
+A missing Foundation alone never starts project discovery.
+
 | Current need | Skill |
 | --- | --- |
-| Project inception, missing Foundation, project-wide reorientation, release boundary, or several roadmap outcomes | `wayfinder` |
-| One bounded outcome, feature, behavior, workflow, or architecture change | `brainstorming` |
-| Bug, failing test, broken build, or unexpected behavior | `systematic-debugging` before a proposed fix |
+| Read-only explanation | Inspect just the requested scope. No phase artifact. |
+| Analyze architecture or recommend improvements | `improve-codebase-architecture` for a local advisory review |
+| Review implementation against requirements | `requesting-code-review` for evidence and coverage |
+| Bug, failing test, broken build, unexpected behavior | `systematic-debugging` before proposing a fix |
+| Inception, establishing a project Foundation, reorientation, release boundary or multiple outcomes | `wayfinder` |
+| One bounded outcome in an established project, including without a Foundation | `brainstorming` with exact or explicitly absent bindings |
 | Plan from an exact policy-accepted Design Spec | `writing-plans` |
-| Execute an exact policy-accepted plan | `subagent-driven-development` for independent tasks; `executing-plans` for linear work |
+| Execute an exact policy-accepted plan | `subagent-driven-development` for independent tasks, `executing-plans` for linear work |
 | Evidence for a completion claim | `verification-before-completion` |
 | Final review coverage and Git closeout | `finishing-a-development-branch` |
 
-Bounded discovery that changes project direction returns to `wayfinder`.
-Explicitly invoked skills remain applicable; the router does not create a
-phase-skipping path.
-
-For a read-only explanation or review, inspect the requested scope without
-creating an unsolicited phase artifact. A missing Foundation alone does not
-turn a read-only request into project inception.
-
-A bounded outcome in an established project may use brainstorming's generic
-workflow with explicit absent Foundation bindings. Route missing-Foundation
-work to wayfinder when establishing or reorienting project-wide direction.
+Keep reviews read-only. Return to `wayfinder` if design changes project direction.
 
 ## Policy and Authority
 

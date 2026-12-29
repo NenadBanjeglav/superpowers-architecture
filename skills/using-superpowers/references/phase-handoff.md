@@ -62,7 +62,8 @@ constraints. It is not an approval token.
 - **Brainstorming:** the phase artifact is the Agentic Foundation manifest.
   `artifactPath` equals `foundationManifestPath`, and `artifactRevision` equals
   `foundationRevision`. The source-spec pair and receipt are `none`. The
-  selected ready roadmap outcome and its exact canonical prompt are required.
+  selected ready roadmap outcome and its unchanged canonical prompt are required.
+  The record carries the revision separately because the roadmap is hashed.
 - **Planning:** the phase artifact is the Design Spec. The separate source-spec
   pair is `none`. Generic work uses a fully `none` Foundation group;
   Foundation-backed work carries the exact manifest, result revision, and v2
@@ -71,6 +72,12 @@ constraints. It is not an approval token.
   source-spec pair identifies the exact current Design Spec. The plan's Spec and
   Foundation traceability fields must equal the envelope. Generic and
   Foundation-backed forms follow the same complete-group rule as Planning.
+
+Before authoring, resolve existing inputs and the checkout to their physical
+absolute spelling, including directory casing on Windows. Reject links,
+aliases and foreign inputs. If a supplied path differs, show the supplied and
+resolved values and correct the source of the new binding. Never normalize a
+received envelope or edit accepted artifacts to force a match.
 
 Every path/revision pair is either fully `none` or fully exact. A
 Foundation-backed Planning or implementation handoff requires all manifest,

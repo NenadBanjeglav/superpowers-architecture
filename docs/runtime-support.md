@@ -2,10 +2,22 @@
 
 Superpowers Architecture ships one host-neutral `skills/<skill>/SKILL.md` core
 and a thin Codex adapter, packaged as one complete Codex plugin optimized for
-GPT-6 Astra. Claude and standalone skill installation are unsupported.
+GPT-6.3 Astra. Claude and standalone skill installation are unsupported.
 
 Runtime support requires installed-host evidence. Reading source, manifests, or
 passing local tests is not a substitute.
+
+## 0.8.0 Candidate
+
+This version is unreleased. The shared helpers protect binding files, validate
+plan-specific progress and render bounded startup JSON. The controller supplies
+absolute plugin and project inputs to isolated roles. Direct launcher checks and
+scenario exercises cannot establish automatic host delivery.
+
+Invoke `using-superpowers` explicitly at startup, resume, clear and compaction.
+Automatic injection, complete installed workflows, genuine fresh task identity,
+checkout/plugin/receipt affinity, fallback and the full platform matrix remain
+unverified. Publication requires the [release checks](release.md).
 
 ## 0.7.1 Verification Status
 
@@ -126,9 +138,10 @@ progress, or migration state from conversation memory.
 ## Startup
 
 The Codex hook adapter uses the
-`startup|resume|clear|compact` SessionStart matcher and render only the six
+`startup|resume|clear|compact` SessionStart matcher and renders only the six
 marked invariants from `using-superpowers` inside a 4,000-character host
-envelope. Startup directs the controller to resolve Approval Policy and migrate
+envelope including the final newline. Oversize output returns visible degraded
+guidance. Startup directs the controller to resolve Approval Policy and migrate
 active legacy gates at a safe boundary; it does not scan or mutate projects
 itself.
 
@@ -138,10 +151,11 @@ execution; installation alone does not prove injection.
 
 ## Model Choice
 
-The intended model is GPT-6 Astra. An explicit selection is preserved for all
-workers/reviewers and capability tiers. The adapter inspects the active host
-schema and reports unavailable capabilities rather than silently substituting
-another model. Plugin metadata does not enforce model configuration.
+For 0.8.0 select GPT-6.3 Astra in Codex. The adapter must preserve an explicit
+choice for every worker, reviewer, retry and authorized handoff. If it cannot
+verify availability and selection, it withholds that operation and reports the
+gap. Without a selection it inherits the permitted host default. Capability
+tiers describe task needs. Plugin metadata cannot enforce model configuration.
 
 ## Isolated Advisory Dispatch
 
@@ -216,12 +230,12 @@ Codex rows to pass, including:
 - policy-v2 migration and Ready/Approved lifecycle flows;
 - isolated review without inherited controller history;
 - v2 target acknowledgement, receive validation, and genuine fresh task identity;
-- exact same-checkout/plugin/receipt affinity and safe fallback; or
+- exact same-checkout/plugin/receipt affinity and safe fallback; and
 - complete Codex marketplace/plugin installation smoke checks.
 
-By default, missing mandatory evidence blocks publication. The explicit
-[0.7.0 exception](release.md#070-publication-exception) permits this release with
-its disclosed limits; the [0.6.0 exception](release.md#060-publication-exception)
-remains historical. Neither establishes unverified runtime support or waives the
-complete matrix for later releases. Review, Git hygiene, truthful evidence and
-user publication authority remain required.
+Missing mandatory evidence blocks publication by default. The
+[0.6.0](release.md#060-publication-exception),
+[0.7.0](release.md#070-publication-exception) and
+[0.7.1](release.md#071-publication-exception) exceptions cover only those
+versions. Review, Git hygiene, truthful evidence and publication authority
+remain required.

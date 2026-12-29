@@ -129,9 +129,11 @@ changes. Planning may start with that spec alone, but resumed implementation
 requires a compatible accepted successor plan and regenerated task bindings.
 
 For automated fresh-session mode, prepare the v2 Planning envelope. The Design
-Spec is the phase artifact; the source-spec pair is `none`. Carry Foundation
-manifest/result and receipt outside the record when applicable. The bounded goal
-and authoritative constraint source remain in the envelope. Launch only through
+Spec is the phase artifact; the source-spec pair is `none`. Keep `foundationManifestPath`
+and `foundationRevision` (the result) inside the fifteen-field record. Put
+`foundationApplicationReceipt` outside it with the goal and constraint source.
+Use `none` for all three Foundation fields in generic work and for both
+Brainstorming fields in every planning envelope. Launch only through
 a runtime that proves genuine fresh user-owned same-checkout identity, then
 inspect acknowledgement and `handoff receive`.
 

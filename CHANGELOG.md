@@ -1,6 +1,22 @@
 # Changelog
 
-## Unreleased
+## 0.8.0 — Unreleased
+
+- Targets GPT-6.3 Astra in Codex. Preserves explicit model choices across
+  agents, reviews, retries and authorized handoffs. An unavailable selection
+  stops the affected dispatch.
+- Routes architecture analysis, implementation review and bounded features
+  separately. Loads fresh-session instructions on demand. Isolated roles get
+  explicit plugin policy paths and project inputs.
+- Scopes implementers to one task and global constraints, protects unrelated
+  staging and allows reviewers to inspect relevant unchanged dependencies.
+  Pending changes require exact patch coverage.
+- Requires bound task briefs and review packages for new controllers. Both
+  writers reject standalone binding files as output even in legacy calls.
+- Keeps the Foundation revision outside the stored roadmap prompt. Corrects
+  planning handoff field placement and physical path guidance.
+- Caps serialized startup output at 4,000 characters, including the newline.
+  Oversize output yields visible degraded guidance.
 
 - **Progress API change:** reads and completions require the existing v2 SDD
   binding (`--binding FILE`). Each physical plan path and canonical revision
@@ -13,7 +29,8 @@
 - Review packages and completion records require a nonzero ancestor commit
   range; equal, reversed, divergent and unrelated ranges fail before output
   replacement. Valid ranges with a net-empty tree diff remain supported.
-- Source changes only; installed-host startup/workflow limits remain unchanged.
+- Automatic startup, context recovery and full installed workflows remain
+  unverified. Invoke `using-superpowers` explicitly.
 
 ## 0.7.1 — 2026-09-18
 

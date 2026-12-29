@@ -24,6 +24,7 @@ const PROGRESS_HEADER = 'Plan: ';
 const LOCK_RETRY_MS = 10;
 const LOCK_TIMEOUT_MS = 5000;
 const REVISION = /^sha256:[0-9a-f]{64}$/;
+const SDD_BINDING_SCHEMA = 'superpowers-architecture-sdd-binding-v2';
 const SDD_BINDING_KEYS = Object.freeze([
   'schema',
   'policy',
@@ -119,7 +120,7 @@ async function readBinding(bindingPath) {
     fail(`Unable to read SDD binding ${bindingPath}: ${error.message}`);
   }
   assertExactKeys(binding, SDD_BINDING_KEYS, 'SDD binding');
-  if (binding.schema !== 'superpowers-architecture-sdd-binding-v2') fail(`Unsupported SDD binding schema ${binding.schema ?? 'missing'}.`);
+  if (binding.schema !== SDD_BINDING_SCHEMA) fail(`Unsupported SDD binding schema ${binding.schema ?? 'missing'}.`);
   return binding;
 }
 
@@ -273,6 +274,18 @@ async function pathState(path) {
   }
 }
 
+// A misplaced third argument can point at a binding even on an unbound call.
+// Check standalone input only. Generated Markdown embeds the same JSON.
+function looksLikeBinding(text) {
+  if (!text.trimStart().startsWith('{')) return false;
+  try {
+    return JSON.parse(text.trimStart()).schema === SDD_BINDING_SCHEMA;
+  } catch {
+    // Preserve a damaged binding for recovery when its marker is still legible.
+    return text.includes(SDD_BINDING_SCHEMA) && /"schema"\s*:/.test(text);
+  }
+}
+
 async function assertOutputSafe(path, protectedPaths = []) {
   // Inspect every ancestor, including an existing symlink/junction above a new file.
   for (let directory = dirname(path); ; directory = dirname(directory)) {
@@ -290,7 +303,11 @@ async function assertOutputSafe(path, protectedPaths = []) {
       fail(`Output must not overwrite ${subject}: ${input}.`);
     }
   }
-  const text = maskMarkdownFences(await readFile(path, 'utf8'));
+  const contents = await readFile(path, 'utf8');
+  if (looksLikeBinding(contents)) {
+    fail(`Output must not overwrite an SDD binding: ${path}. Supply a separate output path before the binding file.`);
+  }
+  const text = maskMarkdownFences(contents);
   if (/^\s*\*\*(?:Artifact Type|Status|Revision|Approved Revision|Approved At):/m.test(text)) {
     fail(`Output must not overwrite a managed or malformed lifecycle artifact: ${path}.`);
   }

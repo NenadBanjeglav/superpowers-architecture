@@ -20,7 +20,7 @@ Codex plugin packaging metadata for Superpowers Architecture.
   successors. Distinguish verified source behavior from unverified host delivery;
   product copy must retain the explicit entry-skill workaround when needed.
 - Keep the manifest version aligned with `package.json`.
-- Describe the Codex-only package and Astra optimization in user-facing terms.
+- Describe the Codex-only package and GPT-6.3 Astra optimization in user-facing terms.
   Model selection stays in Codex configuration and runtime dispatch; metadata
   must not imply it forces a model.
 - The repository marketplace points to this root package; do not duplicate it.
@@ -29,6 +29,7 @@ Codex plugin packaging metadata for Superpowers Architecture.
 
 ## Work Guidance
 
+- Name the intended canonical skill in each starter prompt.
 - Keep hook references aligned with files under `hooks/`.
 - Keep skill references aligned with shared `skills/<skill>/SKILL.md` layout.
 
