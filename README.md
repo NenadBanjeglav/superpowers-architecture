@@ -2,13 +2,14 @@
 
 **Architecture-first Superpowers for Codex, optimized for GPT-6.3 Astra.**
 
-Superpowers Architecture is a Codex plugin that carries a project from a clear
-foundation through design, planning, implementation, review, and verification.
-The workflow is **stage-aware, evidence-gated, reversible, and subtractive**.
-**0.8.0 is an unreleased source candidate.** It ties task progress to the
-selected plan, protects binding files and clarifies worker and reviewer scope.
-Autonomous execution is the default. Architecture, TDD and review checks remain
-built in.
+Use Superpowers Architecture to take a project from an initial design through
+planning, implementation, code review and verification. It records why an
+interface exists, which consumers rely on it and what the tests must prove.
+Autonomous mode is the default.
+
+[**Version 0.8.0**](CHANGELOG.md#080--2026-12-29) ties progress to the exact
+plan, protects binding files and gives each worker one task. Reviewers can
+follow a risk into unchanged code and check pending edits before a commit.
 
 The complete Codex plugin is the only supported package. It includes all
 16 skills, shared Node.js operations, and startup hooks. Claude, standalone
@@ -16,21 +17,23 @@ skills.sh installation, and npm distribution are unsupported.
 
 ## Install
 
-Requires Node.js 20+ and a Codex client with plugin support. These commands
-install **published 0.7.1**. To evaluate 0.8.0, use a checkout of the candidate
-and the [local development instructions](docs/installation.md#local-development).
-Select GPT-6.3 Astra in Codex for the candidate.
+Use Node.js 20+ and a Codex client with plugin support. Select GPT-6.3 Astra
+in Codex. For an existing pinned installation, follow the
+[upgrade steps](docs/installation.md#upgrade-a-pinned-git-installation).
 
 ```sh
-codex plugin marketplace add NenadBanjeglav/superpowers-architecture --ref v0.7.1
+codex plugin marketplace add NenadBanjeglav/superpowers-architecture --ref v0.8.0
 codex plugin add superpowers-architecture@superpowers-architecture
 ```
 
 Start a new Codex session. Review and trust this plugin's startup hook through
 Codex's hook controls when prompted. See [Installation](docs/installation.md)
 for local development, upgrades, and migration.
-For an existing installation pinned to an older tag, follow the
-[upgrade steps](docs/installation.md#upgrade-a-pinned-git-installation) first.
+
+**Upgrading from 0.7.1 or earlier?** Both `sdd progress read` and
+`sdd progress complete` now require `--binding FILE`. Keep your old
+`.superpowers/sdd/progress.md` for [manual recovery](docs/installation.md#recover-task-progress).
+A new plan path or revision starts with an empty ledger.
 
 ## Start Working
 
@@ -40,10 +43,12 @@ Start each task by explicitly loading the entry skill:
 $superpowers-architecture:using-superpowers
 ```
 
-**Runtime limits.** Automatic startup failed during the Windows 0.6.0 checks.
-Automatic startup, context recovery and complete installed workflows remain
-unverified for 0.7.1 and the 0.8.0 candidate. Invoke the entry skill again after
-resuming, clearing or compacting context. See [Runtime Support](docs/runtime-support.md).
+**Runtime limits.** Invoke the entry skill again after resuming, clearing or
+compacting context. Automatic startup failed in the Windows 0.6.0 check.
+For 0.8.0, automatic delivery, full installed workflows, host-enforced isolation,
+fresh-task identity, checkout/plugin/receipt matching and fallback, WSL and
+native Unix remain unverified. Two Windows file-symlink tests were skipped.
+See [verification and known limits](docs/runtime-support.md#080-verification-status).
 
 For a new project or a change in project direction:
 
@@ -91,7 +96,7 @@ Revisions use new reviewed successors with explicit retirement and replacement.
 Compatibility needs a real consumer, durable data, a support window, an expiration
 condition, and evidence that reset/reseed is insufficient. Unknown data or users
 do not grant reset authority. See [Workflow](docs/workflow.md) and the
-[0.7.0 changelog](CHANGELOG.md#070--2026-09-18).
+[changelog](CHANGELOG.md).
 
 ## Autonomous by Default
 
@@ -121,15 +126,19 @@ preserved; the workflow does not ask for it again at every phase.
 
 ## What Changed for Astra
 
-The 0.8.0 candidate loads fresh-session instructions only for handoffs. Each
+Version 0.8.0 loads fresh-session instructions only for handoffs. Each
 worker receives one task, the global constraints and absolute paths to its
 policy and project inputs. Reviewers can inspect relevant unchanged helpers
 when a change depends on them.
 
 The Codex adapter preserves explicit model choices for workers, reviewers and
 retries. If it cannot verify a choice, it reports the gap and withholds dispatch.
-Without a selection, it inherits the permitted host default. Shorter instructions
-alone do not establish faster execution or better model performance.
+Without a selection, it inherits the permitted host default.
+
+The modeled instructions for subagent-driven development shrank by **15%**
+compared with the local pre-optimization baseline. This measures the UTF-8
+size of the files a controller would read. [Runtime Support](docs/runtime-support.md#080-verification-status)
+explains the comparison and its limits.
 
 ## Local Project Documentation
 

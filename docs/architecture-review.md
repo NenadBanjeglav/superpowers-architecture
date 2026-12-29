@@ -11,9 +11,8 @@ Reviews are local working state and are not committed unless explicitly
 requested. They identify opportunities; they never approve design,
 implementation, or release.
 
-The stage-aware review contracts described here are included in 0.7.0. See
-[verification status](runtime-support.md#070-verification-status) for source
-evidence and the remaining installed-host limits.
+For source checks, installed helper results and known host limitations, see
+[0.8.0 verification status](runtime-support.md#080-verification-status).
 
 ## Candidate Shape
 

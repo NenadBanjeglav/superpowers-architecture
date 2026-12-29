@@ -7,17 +7,39 @@ GPT-6.3 Astra. Claude and standalone skill installation are unsupported.
 Runtime support requires installed-host evidence. Reading source, manifests, or
 passing local tests is not a substitute.
 
-## 0.8.0 Candidate
+## 0.8.0 Verification Status
 
-This version is unreleased. The shared helpers protect binding files, validate
-plan-specific progress and render bounded startup JSON. The controller supplies
-absolute plugin and project inputs to isolated roles. Direct launcher checks and
-scenario exercises cannot establish automatic host delivery.
+**Start explicitly.** In a new Codex task, invoke
+`$superpowers-architecture:using-superpowers`. Repeat after resuming, clearing
+or compacting context. Automatic delivery failed in the historical 0.6.0
+Windows check. Automatic delivery in 0.8.0 remains unverified.
 
-Invoke `using-superpowers` explicitly at startup, resume, clear and compaction.
-Automatic injection, complete installed workflows, genuine fresh task identity,
-checkout/plugin/receipt affinity, fallback and the full platform matrix remain
-unverified. Publication requires the [release checks](release.md).
+| Area | Observed for 0.8.0 |
+| --- | --- |
+| Source | On Windows with Node.js 22.21.0, 175 checks passed and none failed. Two file-symlink tests were skipped for lack of privilege. Hardlink and directory-junction checks passed. |
+| Package and helpers | An isolated Codex CLI installation of the reviewed implementation matched all 99 tracked files and included 16 skills. Nine focused helper checks passed. The installed and source helpers produced identical review packages for the implementation commit. |
+| Launchers | Direct Windows cmd and Git Bash checks returned all six startup instructions with Node and visible guidance without it. The serializer kept exactly 4,000 characters including the newline and used concise degraded JSON at 4,001. |
+| Review | Isolated GPT-6.3 Astra requests used separate contexts. Reviewers reported no inherited parent turns. Read-only restrictions relied on instructions and Git checks. The host did not expose independent per-agent model receipts. |
+
+The local development marketplace also showed enabled 0.8.0 during testing.
+The refresh trigger was not established. A version label alone cannot confirm
+which bytes an active session loaded.
+
+**Still unverified** are automatic startup, resume, clear and compaction,
+complete installed Autonomous and Review-gated workflows, host-enforced
+isolation, genuine fresh user-owned tasks, exact checkout, plugin and receipt
+matching across tasks, automatic launch and fallback, WSL and native Unix.
+The [0.8.0 publication exception](release.md#080-publication-exception)
+allows this release with those gaps disclosed.
+
+### Instruction size
+
+Compared with local commit `3cb716d`, after the progress changes and before
+the Astra prompt edits, the modeled subagent-driven development reading set
+fell from 112,438 to 95,556 bytes (15.0%). It counts each required file once,
+including the evolution policy, as UTF-8 with LF line endings. It excludes
+user files, generated artifacts, tool output and repeat reads across isolated
+contexts. No latency, cost or token improvement was measured.
 
 ## 0.7.1 Verification Status
 
@@ -235,7 +257,8 @@ Codex rows to pass, including:
 
 Missing mandatory evidence blocks publication by default. The
 [0.6.0](release.md#060-publication-exception),
-[0.7.0](release.md#070-publication-exception) and
-[0.7.1](release.md#071-publication-exception) exceptions cover only those
+[0.7.0](release.md#070-publication-exception),
+[0.7.1](release.md#071-publication-exception) and
+[0.8.0](release.md#080-publication-exception) exceptions cover only those
 versions. Review, Git hygiene, truthful evidence and publication authority
 remain required.

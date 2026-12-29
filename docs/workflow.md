@@ -9,8 +9,8 @@ It separates **Approval Policy** from **Phase Mode**.
 - Phase Mode controls whether progression uses a genuinely fresh user-owned
   same-checkout task or continues after a same-session disk reread.
 
-This guide describes the unreleased 0.8.0 candidate. See
-[Runtime Support](runtime-support.md) for installed-host limits.
+This guide covers 0.8.0. See [Runtime Support](runtime-support.md#080-verification-status)
+for tested behavior and outstanding host checks.
 
 ## Entry and Existing Projects
 
@@ -123,8 +123,9 @@ replace standalone binding files.
 Progress reads and completions require that same binding through `--binding
 BINDING_FILE`. Ledgers under `.superpowers/sdd/progress/` belong to an exact
 physical plan path and canonical revision. A successor plan starts empty.
-Legacy checkout-wide `progress.md` remains unchanged for manual recovery;
-applicable completion must be re-established against the selected plan.
+Preserve the old checkout-wide ledger for
+[manual recovery](installation.md#recover-task-progress). Re-establish completed
+tasks against the selected plan and review evidence using full commit IDs.
 Malformed task headings/fences and empty or non-ancestor commit ranges are
 rejected before generated outputs are replaced. Task headings use unique
 positive integer IDs; fenced examples do not define tasks.
@@ -139,7 +140,9 @@ Resolve policy and rubric paths from the verified plugin and work inputs from
 the physical checkout. Workers implement their allocated requirements and
 global constraints while preserving unrelated staging. Reviewers check exact
 ranges, pending patches and digests, and follow specific risks into unchanged
-callers or helpers.
+callers or helpers. For pending-only work, supply the verified base and
+immutable patches with digests. For mixed work add those patches to the bound
+committed range. Check that the actual commit matches the reviewed bytes.
 
 Generated `docs/superpowers/**` state remains ignored and unstaged unless the
 user explicitly requests committing it.

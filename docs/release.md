@@ -12,11 +12,34 @@ The complete package includes .codex-plugin/plugin.json, all 16 skills, shared
 operations, assets, and Codex hooks. The one-entry repository catalog locates
 that root package; it is not another product channel.
 
-## 0.8.0 Candidate Checks
+## 0.8.0 Release Evidence
 
-Keep public installation pins on the published tag until release. The 0.8.0
-candidate has no publication exception. Run these checks alongside the full
-matrix below and distinguish package, launcher and observed host evidence.
+The Windows regression run passed 175 checks with no failures and two
+file-symlink skips. The reviewed implementation passed independent task and
+whole-branch review. Its isolated Codex CLI installation included all 16 skills,
+matched 99 tracked files and passed nine focused helper checks. Direct cmd
+and Git Bash launcher checks passed with Node and in degraded mode.
+See [Runtime Support](runtime-support.md#080-verification-status) for scope,
+measurement definitions and outstanding evidence.
+
+## 0.8.0 Publication Exception
+
+On 2026-12-29 the maintainer explicitly authorized merging, updating the
+documentation, pushing to GitHub and publishing 0.8.0 with known limitations
+disclosed. This exception applies only to 0.8.0. Later releases require the
+full matrix unless separately authorized.
+
+Automatic startup, resume, clear and compaction, complete installed workflows,
+host-enforced isolation, genuine fresh-task identity, exact checkout, plugin
+and receipt matching, launch and fallback, WSL and native Unix remain
+unverified. The Windows 0.6.0 startup failure is historical. Invoke
+`using-superpowers` explicitly on entry and after context changes. Keep
+unavailable and skipped evidence visible in the release notes.
+
+## Additional 0.8.0 Checks
+
+Use these checks alongside the full matrix. Distinguish source, installed
+package, direct launcher and observed host evidence.
 
 - Check all eight dispatch examples from downstream projects with missing
   and misleading skill trees. Verify isolated roles, correct roots, explicit
@@ -122,8 +145,7 @@ Source/tag push, GitHub release and supported local refresh are authorized.
 
 This decision permits publication; it does not turn unavailable evidence into
 passes or waive source review, immutable history or truthful reporting. Explicit
-`using-superpowers` entry remains the workaround. Releases after 0.7.1 retain the
-complete-matrix default unless the maintainer explicitly changes it.
+`using-superpowers` entry remains the workaround. This exception covers only 0.7.1.
 
 ## Manual Evidence Matrix
 
@@ -191,9 +213,9 @@ inventory, focused/full time and named concepts against the accepted budget.
 These source checks supplement the matrix; they cannot satisfy host rows.
 
 A failed or unavailable mandatory row retains that status and blocks release
-by default, subject only to the version-specific 0.6.0, 0.7.0 and 0.7.1 exceptions above.
-It must not be
-reported as passed, waived by source inspection, or hidden in public release copy.
+by default. The exceptions above apply only to their named versions. Never
+report an unavailable row as passed, waive it through source inspection or
+hide it in public release copy.
 
 Installed Codex evidence is mandatory. Source inspection, passing JSON, or a
 printed fallback command cannot waive the installed-host gate.
@@ -234,7 +256,7 @@ and tags through a non-force path, publish the exact notes, update repository
 About/topics to the actual Codex/Astra scope, then read remote state back. Preserve
 existing history and published tags.
 
-The 0.6.0, 0.7.0 and 0.7.1 release notes must distinguish the historical startup
+The 0.6.0, 0.7.0, 0.7.1 and 0.8.0 release notes must distinguish the historical startup
 failure from current unverified behavior, state all remaining installed-host
 gaps, give the manual entry-skill workaround, and distinguish
 source, installed-helper, and actual host evidence. The maintainer's exception

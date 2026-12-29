@@ -29,14 +29,17 @@ Public documentation and local Superpowers working docs.
   gaps disclosed on 2026-09-18. Keep this exception version-specific too; later
   releases retain the complete-matrix default. Preserve current source, installed
   helper and direct-launcher evidence without claiming automatic host delivery.
+- The maintainer authorized 0.8.0 publication with known limitations disclosed.
+  Keep the v2 progress migration, explicit startup workaround and unresolved host
+  evidence visible. The exception applies only to 0.8.0.
 - Integrity repair in 0.7.1 protects generated-output and workspace writes and
   validates full physical/spec/plan/Foundation bindings. Keep source test results,
   installed package/helper evidence and observed host behavior distinct. Existing
   public interfaces, lifecycle hashes and accepted history remain supported.
 - Stage-aware workflow descriptions apply to 0.7.0 and later; keep package and
   plugin versions aligned with the changelog. Label unreleased candidates and
-  keep public install commands pinned to the published tag until release. Keep historical 0.6.0 evidence
-  distinct from current source, installed-byte and actual host observations.
+  keep public install commands pinned to the published tag until release.
+  Keep historical 0.6.0 evidence distinct from current source, installed-byte and actual host observations.
   Accepted specs/plans use immutable history and reviewed successors; current
   selection, stage/consumer evidence, subtraction, categories, budget and sunset
   must agree with the shared evolution policy and conformance rubric.

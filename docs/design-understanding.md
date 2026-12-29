@@ -11,9 +11,8 @@ purpose, users, journeys, scope, stable requirements, release boundaries, and
 roadmap traceability. A feature spec links those identities without copying
 project-wide truth.
 
-The stage-aware design contracts described here are included in 0.7.0. See
-[verification status](runtime-support.md#070-verification-status) for source
-evidence and the remaining installed-host limits.
+For source checks, installed helper results and known host limitations, see
+[0.8.0 verification status](runtime-support.md#080-verification-status).
 
 ## Language
 

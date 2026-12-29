@@ -1,7 +1,7 @@
 # Installation
 
-Install the complete **Codex plugin**, optimized for GPT-6.3 Astra in
-the unreleased 0.8.0 candidate. GitHub hosts source and releases. Claude,
+Install **Superpowers Architecture 0.8.0** as a complete Codex plugin.
+GitHub hosts source and releases. Claude,
 skills.sh and npm installation are unsupported. The private package.json
 contains tooling metadata.
 
@@ -9,19 +9,19 @@ contains tooling metadata.
 
 - Node.js 20 or newer on the execution environment's PATH.
 - Codex plugin and hook support in the client being used.
-- Select GPT-6.3 Astra for 0.8.0. Published 0.7.1 targeted GPT-6 Astra.
+- Select GPT-6.3 Astra in Codex for the intended workflow.
 
-Select the model in Codex. The 0.8.0 adapter preserves an explicit choice for
+The 0.8.0 adapter preserves an explicit choice for
 every worker, reviewer and retry. If it cannot verify the selection it withholds
 dispatch and reports the mismatch.
 
 ## Released Package
 
-These commands install published **0.7.1**. For 0.8.0 use
-[Local Development](#local-development) with a candidate checkout.
+For a first install, register the GitHub marketplace at the 0.8.0 tag.
+Verify that the plugin list shows version 0.8.0 enabled.
 
 ```sh
-codex plugin marketplace add NenadBanjeglav/superpowers-architecture --ref v0.7.1
+codex plugin marketplace add NenadBanjeglav/superpowers-architecture --ref v0.8.0
 codex plugin add superpowers-architecture@superpowers-architecture
 codex plugin list
 ```
@@ -41,14 +41,32 @@ replace that registration, then reinstall the plugin:
 
 ```sh
 codex plugin marketplace remove superpowers-architecture
-codex plugin marketplace add NenadBanjeglav/superpowers-architecture --ref v0.7.1
+codex plugin marketplace add NenadBanjeglav/superpowers-architecture --ref v0.8.0
 codex plugin add superpowers-architecture@superpowers-architecture
 ```
 
 These commands target only this Git marketplace. For a local development
 marketplace, keep its existing name/source and follow Local Development below.
-Start a new task and confirm 0.7.1 after reinstalling. `marketplace upgrade`
+Run `codex plugin list` and confirm 0.8.0. Start a new task. `marketplace upgrade`
 refreshes the configured ref; it does not select a newer tag for a pinned install.
+
+## Recover Task Progress
+
+Version 0.8.0 changes the progress API for subagent-driven development (SDD).
+If you use the bundled helpers directly, pass `--binding FILE` to both
+`sdd progress read` and `sdd progress complete`. The file is the exact
+[v2 binding produced during planning](../skills/writing-plans/SKILL.md#implementation-binding).
+
+1. Preserve `.superpowers/sdd/progress.md` as recovery evidence. The plugin
+   does not import it automatically.
+2. Check the selected plan path, revision, source spec and any Foundation
+   receipt. A different physical plan path or revision starts an empty ledger.
+3. Reconcile completed tasks against real commits and review evidence before
+   recording them in the bound ledger. Use full commit IDs. A completion
+   requires distinct commits with the base an ancestor of the head.
+
+See the [controller commands](../skills/subagent-driven-development/references/controller-details.md)
+for argument order and the checks required before dispatch.
 
 ## Start Explicitly
 
@@ -65,8 +83,11 @@ Repeat the invocation after resuming, clearing, or compacting context.
 The prior 0.6.0 Windows checks discovered all 16 skills but did not deliver
 startup instructions automatically, even after hook trust and an app restart.
 Manual invocation remains the workaround. Automatic startup, context recovery
-and complete installed workflows remain unverified for 0.7.1 and 0.8.0.
-See [Runtime Support](runtime-support.md).
+and complete installed workflows remain unverified for 0.8.0. Host-enforced
+isolation, fresh-task identity, exact checkout/plugin/receipt matching,
+fallback, WSL and native Unix also need verification. See
+[Runtime Support](runtime-support.md#080-verification-status) for the Windows
+test skips and the release-specific publication decision.
 
 ## Startup Hook Trust
 
@@ -83,9 +104,8 @@ Node are available. Do not recover by copying individual skills.
 
 ## Local Development
 
-For a candidate, start inside the exact checkout containing that version and
-run just the two plugin commands below. To start from GitHub's default branch,
-include the clone and directory change.
+To test a local checkout, run the two plugin commands from its root. If you
+need a checkout first, include the clone and directory change.
 
 ```sh
 git clone https://github.com/NenadBanjeglav/superpowers-architecture.git
@@ -123,9 +143,7 @@ session. Do not manually patch installed cache files.
   bound inputs, file aliases and unsafe workspace metadata. It also rejects
   foreign-checkout inputs and Foundation absence that contradicts the source spec.
   Valid generation, regeneration and existing v1/v2 formats remain supported.
-- **0.8.0 candidate progress** requires the exact v2 binding for reads and
-  completion. Preserve legacy ledgers as manual evidence. Regenerate briefs
-  and review packages against the selected plan. See [Implementation](workflow.md#3-implementation).
+- **Existing task progress** follows the [manual recovery steps](#recover-task-progress).
 - **Old handoff:** `skills-install` is rejected without rewriting its envelope.
   Recreate the handoff from validated current artifacts using `installed` or
   `local-plugin-dir`, both referring to the complete Codex package. A Ready

@@ -1,6 +1,8 @@
 # Changelog
 
-## 0.8.0 — Unreleased
+## 0.8.0 — 2026-12-29
+
+### Changes
 
 - Targets GPT-6.3 Astra in Codex. Preserves explicit model choices across
   agents, reviews, retries and authorized handoffs. An unavailable selection
@@ -18,19 +20,29 @@
 - Caps serialized startup output at 4,000 characters, including the newline.
   Oversize output yields visible degraded guidance.
 
-- **Progress API change:** reads and completions require the existing v2 SDD
+### Upgrade notes
+
+- **Breaking progress API change.** Reads and completions require the existing v2 SDD
   binding (`--binding FILE`). Each physical plan path and canonical revision
   has a separate, identity-checked ledger. Full dependency validation and
   per-ledger serialization prevent stale or cross-plan completion. Existing
-  checkout-wide ledgers are preserved for manual recovery, never auto-adopted.
+  checkout-wide ledgers remain available for [manual recovery](docs/installation.md#recover-task-progress).
+  Use full commit IDs to record a reviewed completion.
 - Task extraction validates the complete plan, rejecting duplicate/unsupported
   numeric IDs and unclosed code fences. Fenced examples are ignored and
   same/higher-level non-task headings end the selected task.
 - Review packages and completion records require a nonzero ancestor commit
   range; equal, reversed, divergent and unrelated ranges fail before output
   replacement. Valid ranges with a net-empty tree diff remain supported.
-- Automatic startup, context recovery and full installed workflows remain
-  unverified. Invoke `using-superpowers` explicitly.
+
+### Verification and limitations
+
+The Windows regression suite passed 175 checks with two file-symlink skips.
+Automatic startup, context recovery, full installed workflows, host-enforced
+isolation, genuine fresh-task identity, checkout/plugin/receipt matching,
+fallback, WSL and native Unix remain unverified. Invoke `using-superpowers`
+explicitly on entry and after context changes. See
+[0.8.0 verification status](docs/runtime-support.md#080-verification-status).
 
 ## 0.7.1 — 2026-09-18
 
