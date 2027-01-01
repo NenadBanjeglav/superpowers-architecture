@@ -46,6 +46,10 @@ Stop affected progression on ambiguous successors or stale task bindings.
 
 ## Understand the Design
 
+Before proposing new behavior or changing an existing rule, make the
+[reuse decision](../codebase-design/ARCHITECTURE-CONFORMANCE.md#reuse-decisions)
+from current callers and tests. Check project guidance against the source.
+
 Ask one concise question at a time only when the answer is not available on disk
 and materially affects the outcome. Put the question first, then provide one
 concrete recommendation and a short reason.

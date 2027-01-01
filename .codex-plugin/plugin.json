@@ -1,7 +1,7 @@
 {
   "name": "superpowers-architecture",
-  "version": "0.8.0",
-  "description": "Architecture-first Superpowers for Codex and GPT-6.3 Astra with stage-aware design, exact task bindings, TDD and evidence-based review.",
+  "version": "0.9.0",
+  "description": "Architecture-first Superpowers for Codex and GPT-6.3 Astra with stage-aware design, reuse across features, exact task bindings, TDD and evidence-based review.",
   "author": {
     "name": "Nenad Banjeglav"
   },
@@ -24,7 +24,7 @@
   "interface": {
     "displayName": "Superpowers Architecture",
     "shortDescription": "Architecture-first Superpowers for Codex and GPT-6.3 Astra",
-    "longDescription": "Plan, implement and review software in Codex with 16 architecture-first skills optimized for GPT-6.3 Astra. Use evidence about project stage and consumers to make reversible choices. Retire obsolete requirements through reviewed successors. Tie progress to the selected plan, protect staged work and review committed and pending changes. Workers and reviewers preserve your explicit model choice or report when it is unavailable. Autonomous is the default. Review-gated is opt-in. Invoke using-superpowers at startup and after context changes. Automatic delivery and complete installed workflows remain unverified.",
+    "longDescription": "Plan, implement and review software in Codex with 16 architecture-first skills optimized for GPT-6.3 Astra. Trace shared behavior to real callers and check existing features when defaults change. Use evidence about project stage and consumers to make reversible choices. Retire obsolete requirements through reviewed successors. Tie progress to the selected plan, protect staged work and review committed and pending changes. Workers and reviewers preserve your explicit model choice or report when it is unavailable. Autonomous is the default. Review-gated is opt-in. Invoke using-superpowers at startup and after context changes. Automatic delivery and complete installed workflows remain unverified.",
     "developerName": "Nenad Banjeglav",
     "category": "Coding",
     "capabilities": [
@@ -35,7 +35,7 @@
     "defaultPrompt": [
       "Use wayfinder to establish my project foundation, maturity, data durability, and reset authority.",
       "Use brainstorming to design one bounded outcome with the simplest reversible option, then implement and verify it.",
-      "Use improve-codebase-architecture to identify current consumers and recommend what to simplify or remove."
+      "Use improve-codebase-architecture to audit a workflow for duplicated behavior and recommend what to reuse, simplify or keep separate."
     ],
     "websiteURL": "https://github.com/NenadBanjeglav/superpowers-architecture",
     "brandColor": "#2563EB",

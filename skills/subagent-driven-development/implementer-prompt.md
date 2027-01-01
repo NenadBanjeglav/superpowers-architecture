@@ -22,9 +22,10 @@ Render the text to [PROMPT_FILE] using [the dispatch contract](../using-superpow
 ```
 
 [BRIEF_FILE] comes from the [bound controller operation](references/controller-details.md).
-Include required prior interfaces, global constraints and the task's architecture
-in [TASK_CONTEXT]. Choose the tier by task complexity and specify the
-authorized Git action. On initial dispatch supply a fresh ignored report path.
+Include prior interfaces, global constraints and task architecture with the
+applicable reuse decision in [TASK_CONTEXT]. Choose the tier by task complexity
+and specify the authorized Git action. On initial dispatch supply a fresh ignored
+report path.
 For a repair include the existing [REPORT_FILE] in `artifactPaths` and
 identify the findings and covering tests.
 
@@ -51,7 +52,9 @@ refactor. Record any permitted exception and replacement verification. Run
 focused checks and the required broader checks. Reuse unchanged evidence,
 rerun affected checks after fixes and append results to the report.
 
-Resolve ordinary technical uncertainty from the repository. Before an
+Check the reuse decision against actual callers. Report conflicting owners
+or bypasses before diverging from the bound design. Resolve ordinary
+technical uncertainty from the repository. Before an
 unplanned schema, abstraction, adapter, cache, replay or compatibility path,
 budget breach or material test slowdown, stop divergent work and report
 evidence. Compare deletion and direct replacement. Recommend Simplify,

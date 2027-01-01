@@ -93,6 +93,10 @@ Shared Superpowers Architecture skills, prompts, references, and helper scripts.
   through Simplify/Replace/Defer/Revise. Touched test retirement preserves active
   interface/safety coverage; adapter count alone never proves a justified seam.
   Closeout reports actual budgets, explicit deletions and remaining sunset cleanup.
+- Architecture Conformance owns reuse decisions. Keep the owner, shared rule,
+  justified variation and caller evidence in existing architecture bindings.
+  Keep discovery scoped and use project owners for durable examples. Preserve
+  valid first uses and intentional exceptions. No new schema or catalog.
 
 
 ## Verification

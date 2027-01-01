@@ -55,7 +55,9 @@ budget slice and sunset obligations in each task's context.
 ## Task Loop
 
 1. Inspect the plan for conflicts before the first task. Bind the task's exact
-   requirements, global constraints, architecture, and v2 SDD input.
+   requirements, global constraints, architecture and v2 SDD input. Check
+   that each applicable reuse decision survives task extraction and reaches
+   the implementer and review inputs.
 2. Record the task base commit before dispatch. Generate its bound task brief
    through the shared operation. Apply the controller-details generation checks
    before dispatch. Provide required interfaces from prior tasks, the brief

@@ -1,7 +1,7 @@
 {
   "name": "superpowers-architecture",
-  "version": "0.8.0",
-  "description": "Architecture-first Superpowers for Codex and GPT-6.3 Astra with stage-aware design, exact task bindings, TDD and evidence-based review.",
+  "version": "0.9.0",
+  "description": "Architecture-first Superpowers for Codex and GPT-6.3 Astra with stage-aware design, reuse across features, exact task bindings, TDD and evidence-based review.",
   "private": true,
   "engines": {
     "node": ">=20"

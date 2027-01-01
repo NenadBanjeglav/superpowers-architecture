@@ -51,7 +51,9 @@ budget slice and sunset obligations in each task's context.
 
 For each incomplete task in order:
 
-1. Re-read its exact task text, global constraints, and architecture binding.
+1. Re-read the task, global constraints and architecture binding. Check the
+   reuse decision against actual callers. If a conflicting owner or bypass
+   changes the design, follow Design Discoveries before divergent edits.
 2. Confirm its plan/spec/Foundation identities still match entry evidence;
    reuse unchanged checks and revalidate on the canonical freshness triggers.
 3. Implement through `test-driven-development` when code behavior changes:

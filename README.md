@@ -7,9 +7,12 @@ planning, implementation, code review and verification. It records why an
 interface exists, which consumers rely on it and what the tests must prove.
 Autonomous mode is the default.
 
-[**Version 0.8.0**](CHANGELOG.md#080--2026-12-29) ties progress to the exact
-plan, protects binding files and gives each worker one task. Reviewers can
-follow a risk into unchanged code and check pending edits before a commit.
+[**0.9.0 in development**](CHANGELOG.md#090--unreleased) makes
+[reuse decisions](docs/workflow.md#reuse-across-features) explicit. When a
+shared rule changes, the plan names the affected callers and how to check
+them. Features can keep different behavior where their responsibilities differ.
+
+The latest published version is [0.8.0](CHANGELOG.md#080--2026-12-29).
 
 The complete Codex plugin is the only supported package. It includes all
 16 skills, shared Node.js operations, and startup hooks. Claude, standalone

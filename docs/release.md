@@ -12,6 +12,17 @@ The complete package includes .codex-plugin/plugin.json, all 16 skills, shared
 operations, assets, and Codex hooks. The one-entry repository catalog locates
 that root package; it is not another product channel.
 
+## Additional 0.9.0 checks (unreleased)
+
+Use the existing matrix and ignored fixtures. Check that an ordinary feature
+finds a real owner through an alias or same-name local copy. Inspect an
+extracted task and both review inputs for the decision, deliberate variations
+and observable checks. Exercise a first use, a non-UI pattern with distinct
+lifetimes and a scoped consistency audit. Verify that reviewers catch a bypass
+and an unchanged caller broken by a new default, accept an intentional
+exception and request missing evidence. Keep scenario results separate from
+installed workflow evidence. The full publication conditions still apply.
+
 ## 0.8.0 Release Evidence
 
 The Windows regression run passed 175 checks with no failures and two

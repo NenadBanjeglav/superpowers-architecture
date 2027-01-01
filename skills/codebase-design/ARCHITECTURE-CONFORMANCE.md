@@ -41,6 +41,45 @@ empty codebase? An evidenced no-deletion outcome is valid.
 Any `violation` is blocking. Passing tests do not excuse a violated interface,
 leaked adapter concern, weakened acceptance criterion, or widened scope.
 
+## Reuse decisions
+
+For new or changed behavior, ask which callers should change together. Start
+with the closest comparable workflow. Follow a real caller through aliases and
+wrappers to the implementation and relevant tests. Look for the same rule
+under different names or inside a shared module. Resolve same-name local
+copies too. Check the precedent against current requirements. Expand the
+search for conflicting implementations or affected consumers of a shared
+change. Keep edits within scope.
+
+Choose the smallest interface that fits the evidence.
+
+- **Reuse** an existing module directly when its behavior fits.
+- **Compose** shared mechanics with decisions owned by each feature. Make
+  common safeguards the default across entry points. Keep authorization,
+  resource ownership and cancellation policy with their responsible modules.
+- **Extend** the owner for a variation of the same responsibility. Preserve
+  existing defaults unless the accepted design changes them.
+- **Extract** a repeated rule that must stay consistent. Route the in-scope
+  callers through it and account for superseded copies.
+- **Follow the pattern** independently when the sequence is similar but the
+  policies or lifetimes differ.
+- **Keep local** a distinct responsibility or a first use with no precedent.
+  Similar appearance and hypothetical callers alone do not justify sharing.
+
+In the existing architecture binding, name the owner and representative
+caller (or where you looked and what was absent), the choice and reason,
+common behavior, justified differences and observable checks. A short
+sentence can suffice. Evaluate older accepted work by its actual commitments,
+without requiring a new label or rewriting history.
+
+Review under **Depth, locality, leverage** and **Test surface**. Trace real
+paths for bypasses, duplicate rules, obsolete copies, unnecessary wrappers
+and options that couple unrelated workflows. For shared changes require
+behavioral evidence for the changed path and representative affected existing
+callers, covering distinct risks. Accept justified exceptions.
+Cite a concrete conflict with the bound behavior, ownership or scope for a
+violation. Missing required evidence is `cannot verify` until resolved.
+
 ## Review Method
 
 1. Identify the exact policy, spec/plan paths and revisions, Foundation

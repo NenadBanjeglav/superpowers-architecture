@@ -41,6 +41,13 @@ and removed references. A category, failed test or budget alone permits no purge
    do not weaken a valid assertion to obtain green output.
 5. Refactor while tests stay green. Repeat for remaining behavior.
 
+For shared changes verify the common rule at its owning interface and
+exercise the new or changed path plus a representative affected existing
+caller where present. Expand for distinct risks, including alternate entry,
+failure, interruption and accessibility where relevant. Check that deliberate
+differences survive. Use current coverage when sufficient. Imports, component
+names and private props alone cannot establish behavior.
+
 Record the red command, expected failure, green command, and result. Existing
 coverage can support behavior-preserving refactoring; new behavior needs a
 meaningful red check. Use the project's actual test commands.

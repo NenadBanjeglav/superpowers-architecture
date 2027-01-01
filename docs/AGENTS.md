@@ -51,6 +51,9 @@ Public documentation and local Superpowers working docs.
 ## Work Guidance
 
 - Keep docs concise and operational.
+- Show reuse through an existing owner, justified variation and observable
+  caller behavior. Keep candidate examples separate from published evidence
+  and link the single rubric for decision rules.
 - Keep installation docs aligned with `README.md`, `.codex-plugin/plugin.json`, `package.json`, and hook files.
 - Do not create `context.md` or ADR files.
 

@@ -54,6 +54,10 @@ Apply [product-evolution.md](../../using-superpowers/references/product-evolutio
 These sections hold scope-specific decisions and links to exact current owners,
 not copied project truth. Reasoned `none` is valid; an unknown fact is not none.
 
+- **Architecture:** include the scoped [reuse decision](../../codebase-design/ARCHITECTURE-CONFORMANCE.md#reuse-decisions)
+  for affected behavior. Link a working example and its checks when available.
+  Route lasting changes to existing owners through the impact table. Without
+  a Foundation use the spec and applicable project guidance.
 - **Current Consumers:** maturity, users and actual callers/workflows; evidence
   source, observation boundary/date, and limitations for each fact.
 - **Evolution Policy:** scoped durability, schema policy, reset authorizer,

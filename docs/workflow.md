@@ -9,8 +9,9 @@ It separates **Approval Policy** from **Phase Mode**.
 - Phase Mode controls whether progression uses a genuinely fresh user-owned
   same-checkout task or continues after a same-session disk reread.
 
-This guide covers 0.8.0. See [Runtime Support](runtime-support.md#080-verification-status)
-for tested behavior and outstanding host checks.
+This guide includes the unreleased 0.9.0 changes. See
+[Runtime Support](runtime-support.md#080-verification-status) for the published
+0.8.0 evidence and outstanding host checks.
 
 ## Entry and Existing Projects
 
@@ -80,6 +81,30 @@ Compatibility Justification and Deletion Plan. Successors identify exact
 predecessors and Retired Requirements, Deleted Compatibility Contracts,
 Obsolete Tests and Fixtures, and Replacement Behavior. Omission is not retirement;
 Foundation current truth keeps managed edits and immutable ledger/receipt history.
+
+### Reuse across features
+
+For an ordinary change, follow the nearest example to its implementation,
+a caller and the relevant checks. Compare what must stay consistent with what
+each feature owns. Record the [reuse decision](../skills/codebase-design/ARCHITECTURE-CONFORMANCE.md#reuse-decisions)
+under Architecture and carry it into each affected task. A first use can stay
+local. Request a [consistency audit](architecture-review.md#consistency-audits-in-090-unreleased)
+when you need a full inventory across a particular workflow.
+
+For example, an editor can use the same dialog as a search filter. The dialog
+routes Close, Back and Escape through one request. The editor can refuse it
+to protect unsaved work. Verify that the draft survives a refused dismissal
+and that the filter still closes normally when the shared dialog changes.
+
+The same reasoning applies to background work. Two jobs may both check for a
+previous result before retrying. A payment ledger and a message delivery key
+can require different recovery logic. Keep each decision with the module
+that understands the result.
+
+Link established examples by intent from existing project guidance. With a
+Foundation, keep the interface and representative caller in ARCHITECTURE,
+behavior checks in VERIFICATION and any presentation rules in the existing
+STYLE owner. Update those links through the managed workflow when needed.
 
 ## 2. Planning
 

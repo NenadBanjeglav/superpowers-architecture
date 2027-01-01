@@ -393,6 +393,14 @@ interfaces; adapters sit only at justified seams; data flow is source-to-sink;
 the test surface exercises observable module interfaces. Feature Design
 Understanding remains in later Design Specs.
 
+For established shared behavior, make a working example easy to find by
+intent. Under Modules or Interfaces, link the owner and a representative
+caller, explain what consumers inherit and what stays local, and point to
+VERIFICATION for checks. Link domain rules and optional STYLE at their
+owners. Keep examples current when ownership changes through the managed
+Foundation process. At inception describe known responsibilities only.
+Avoid a second catalog or speculative interfaces.
+
 Evolution policy links actual consumers and reset authority; compatibility
 mechanisms must pass the shared evidence gate and carry sunset/cleanup ownership.
 Data Durability scopes evidence by dataset/interface. If DATA.md already owns

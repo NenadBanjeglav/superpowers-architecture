@@ -27,8 +27,8 @@ Render the text to [PROMPT_FILE] using [the dispatch contract](../using-superpow
 pending patch path and digest. Append separate patch files to `artifactPaths`.
 For pending-only review [DIFF_FILE] is the immutable patch. Supply the real
 base and digest without a fictitious head. [ARCHITECTURE_BINDING] includes
-modules, interfaces, seams/adapters, data flow, depth/locality/leverage and
-test surface from the exact accepted inputs.
+modules, interfaces, seams/adapters, data flow, depth/locality/leverage,
+applicable reuse decisions and test surface from the exact accepted inputs.
 Include the Minor findings ledger and verification evidence in [REPORT_FILE].
 
 ```text
@@ -50,6 +50,8 @@ coverage to the controller for regeneration. A commit range alone cannot
 cover pending edits.
 
 Trace cross-task effects and integration against the accepted requirements.
+Reconcile reuse decisions across tasks. Check for competing owners, bypasses,
+unjustified leftovers and regressions in unchanged callers of shared behavior.
 Reconcile each Minor item with the final change. Task verdicts and reports
 are advisory. For a named risk inspect relevant callers or helpers at the
 reviewed revision, including unchanged code in changed files. Cite evidence

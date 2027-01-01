@@ -30,8 +30,8 @@ Choose balanced or strongest-available for architecture-sensitive review.
 pending patch path and digest. Append separate patch files to `artifactPaths`.
 For pending-only review [DIFF_FILE] is the immutable patch. Supply the real
 base and digest without a fictitious head. [ARCHITECTURE_BINDING] includes
-modules, interfaces, seams/adapters, data flow, depth/locality/leverage and
-test surface from the exact accepted inputs.
+modules, interfaces, seams/adapters, data flow, depth/locality/leverage,
+applicable reuse decisions and test surface from the exact accepted inputs.
 
 ```text
 Review the single task in [BRIEF_FILE]. Read [REPORT_FILE].
@@ -52,6 +52,8 @@ Start with [DIFF_FILE] and [COVERAGE]. Check every supplied pending patch
 and digest. If coverage is missing or stale, return the gap to the controller
 for regeneration. A committed diff cannot cover pending edits.
 
+Trace the task's reuse decision through the actual implementation. Check
+exceptions and evidence for affected existing callers of shared changes.
 For a named unresolved risk inspect relevant callers or helpers at the reviewed
 revision, including unchanged code in a changed file. Cite the risk, evidence
 and remaining gap. Leave unrelated code alone. Assess TDD evidence, warnings

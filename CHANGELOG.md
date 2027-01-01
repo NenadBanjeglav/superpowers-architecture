@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.0 — Unreleased
+
+- Trace comparable behavior to a real owner and caller before choosing
+  whether to share an implementation, follow a pattern or keep work local.
+- Carry that decision through existing design, task and review inputs.
+  Check shared changes against representative existing callers.
+- Link working examples from project guidance and support scoped consistency
+  audits with explicit exceptions and remaining gaps.
+- Keep the 16 skills, lifecycle formats and command interfaces unchanged.
+
 ## 0.8.0 — 2026-12-29
 
 ### Changes

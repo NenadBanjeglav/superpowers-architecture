@@ -14,6 +14,13 @@ implementation, or release.
 For source checks, installed helper results and known host limitations, see
 [0.8.0 verification status](runtime-support.md#080-verification-status).
 
+## Consistency audits in 0.9.0 (unreleased)
+
+Ask for an audit of a responsibility, such as how a project handles a canceled
+operation. The report groups the requested paths by behavior and traces them
+to their owners. It distinguishes drift from deliberate exceptions and records
+remaining gaps. A recommendation grants no permission to migrate callers.
+
 ## Candidate Shape
 
 Each candidate includes:

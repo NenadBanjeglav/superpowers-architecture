@@ -1,6 +1,6 @@
 ---
 name: improve-codebase-architecture
-description: Use for a read-only architecture review of shallow modules, weak seams, or poor locality.
+description: Use for read-only architecture reviews, reuse and consistency audits, weak seams, or poor locality.
 ---
 
 # Improve Codebase Architecture
@@ -19,6 +19,12 @@ Check existing authoritative current selection and exact accepted inputs where
 present; report absent inputs honestly without manufacturing a Foundation or
 phase artifact for this read-only review. Judge stage, consumers, durability,
 retirement, test categories, sunset and budget using sources, not labels.
+
+For a requested consistency audit, group all in-scope instances by behavior.
+Apply the rubric's reuse decisions. Trace each to its actual owner and
+callers, record intentional exceptions, proposed disposition and evidence,
+and identify uncovered paths. Distinguish a shared pattern from a shared
+implementation. Leave migration to authorized design and implementation.
 
 Look for:
 

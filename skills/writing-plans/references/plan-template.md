@@ -77,7 +77,10 @@ Revision: <revision or none>. Foundation Application Receipt: <path or none>.
 **Files:** Create/modify/test exact paths.
 
 **Architecture binding:** modules, interfaces, seams/adapters, data flow,
-depth/locality/leverage intent, and test surface for this task.
+depth/locality/leverage intent, and test surface for this task. Carry the
+applicable reuse decision here so an isolated worker knows the owner and
+caller or absence, choice and reason, shared rule, exceptions and observable
+checks for the new path and affected existing callers.
 
 **Evolution binding:** current consumer/evidence and scoped durability/reset
 authority; retained and explicitly retired contracts; task budget slice with
