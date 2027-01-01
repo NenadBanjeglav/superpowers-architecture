@@ -9,9 +9,9 @@ It separates **Approval Policy** from **Phase Mode**.
 - Phase Mode controls whether progression uses a genuinely fresh user-owned
   same-checkout task or continues after a same-session disk reread.
 
-This guide includes the unreleased 0.9.0 changes. See
-[Runtime Support](runtime-support.md#080-verification-status) for the published
-0.8.0 evidence and outstanding host checks.
+This guide covers 0.9.0. See
+[Runtime Support](runtime-support.md#090-verification-status) for the published
+0.9.0 evidence and outstanding host checks.
 
 ## Entry and Existing Projects
 
@@ -88,7 +88,7 @@ For an ordinary change, follow the nearest example to its implementation,
 a caller and the relevant checks. Compare what must stay consistent with what
 each feature owns. Record the [reuse decision](../skills/codebase-design/ARCHITECTURE-CONFORMANCE.md#reuse-decisions)
 under Architecture and carry it into each affected task. A first use can stay
-local. Request a [consistency audit](architecture-review.md#consistency-audits-in-090-unreleased)
+local. Request a [consistency audit](architecture-review.md#consistency-audits)
 when you need a full inventory across a particular workflow.
 
 For example, an editor can use the same dialog as a search filter. The dialog

@@ -32,6 +32,11 @@ Public documentation and local Superpowers working docs.
 - The maintainer authorized 0.8.0 publication with known limitations disclosed.
   Keep the v2 progress migration, explicit startup workaround and unresolved host
   evidence visible. The exception applies only to 0.8.0.
+- The maintainer separately requested publication of 0.9.0 after the reviewed
+  local candidate and outstanding checks were reported. Preserve the exception
+  for 0.9.0 only. Distinguish the source scenarios, installed helper checks and
+  actual host delivery. Keep the 0.8.0 progress migration and historical
+  instruction-size measurements tied to that version.
 - Integrity repair in 0.7.1 protects generated-output and workspace writes and
   validates full physical/spec/plan/Foundation bindings. Keep source test results,
   installed package/helper evidence and observed host behavior distinct. Existing

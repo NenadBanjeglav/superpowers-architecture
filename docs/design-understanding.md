@@ -12,7 +12,7 @@ roadmap traceability. A feature spec links those identities without copying
 project-wide truth.
 
 For source checks, installed helper results and known host limitations, see
-[0.8.0 verification status](runtime-support.md#080-verification-status).
+[0.9.0 verification status](runtime-support.md#090-verification-status).
 
 ## Language
 
@@ -41,7 +41,7 @@ Record:
 The shared Architecture Conformance rubric binds these decisions through
 Planning, TDD, implementation, task review, and whole-branch review.
 
-In the 0.9.0 candidate, record the [reuse decision](workflow.md#reuse-across-features)
+Record the [reuse decision](workflow.md#reuse-across-features)
 here. A useful example names a caller, the rule it inherits, how its needs
 differ and a check that would catch a broken assumption.
 

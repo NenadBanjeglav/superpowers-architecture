@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.9.0 — Unreleased
+## 0.9.0 — 2027-01-01
 
 - Trace comparable behavior to a real owner and caller before choosing
   whether to share an implementation, follow a pattern or keep work local.
@@ -9,6 +9,13 @@
 - Link working examples from project guidance and support scoped consistency
   audits with explicit exceptions and remaining gaps.
 - Keep the 16 skills, lifecycle formats and command interfaces unchanged.
+
+Direct helper users upgrading from before 0.8.0 should follow
+[progress recovery](docs/installation.md#recover-task-progress).
+
+The Windows source checks passed 181 cases with two file-symlink privilege
+skips. Start a new task and invoke `using-superpowers` explicitly.
+See [verification and remaining host checks](docs/runtime-support.md#090-verification-status).
 
 ## 0.8.0 — 2026-12-29
 

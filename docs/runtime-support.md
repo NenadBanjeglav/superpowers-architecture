@@ -7,6 +7,27 @@ GPT-6.3 Astra. Claude and standalone skill installation are unsupported.
 Runtime support requires installed-host evidence. Reading source, manifests, or
 passing local tests is not a substitute.
 
+## 0.9.0 Verification Status
+
+Start a new Codex task and invoke `$superpowers-architecture:using-superpowers`.
+Repeat after resuming, clearing or compacting context. Automatic startup
+failed in the historical Windows 0.6.0 check. Automatic delivery for 0.9.0
+remains unverified.
+
+| Area | Evidence for 0.9.0 |
+| --- | --- |
+| Windows source | Node.js 22.21.0 ran 175 existing checks and six focused checks successfully. Two file-symlink tests lacked the required privilege. Hardlink and directory-junction checks passed. |
+| Reuse decisions | An extracted task retained the architecture decision, exceptions and checks. Advisory exercises covered aliases, a first use, distinct retry policies, an unchanged caller affected by a new default, and a dismissal bypass. These exercises test decisions on supplied cases. |
+| Installation | An isolated Codex CLI installation matched all 99 tracked files, included all 16 skills and passed nine focused helper checks. |
+| Review | Task and whole-branch reviews used separate GPT-6.3 Astra requests. Read-only restrictions relied on instructions and Git checks. The host supplied no independent model receipts. |
+
+Automatic startup, resume, clear and compaction, complete installed Autonomous
+and Review-gated workflows, enforced isolation, genuine fresh user-owned tasks,
+exact checkout, plugin and receipt matching, automatic launch and fallback,
+WSL and native Unix require further evidence. The
+[0.9.0 publication exception](release.md#090-publication-exception) permits
+this version to ship with these limits disclosed.
+
 ## 0.8.0 Verification Status
 
 **Start explicitly.** In a new Codex task, invoke
@@ -173,7 +194,7 @@ execution; installation alone does not prove injection.
 
 ## Model Choice
 
-For 0.8.0 select GPT-6.3 Astra in Codex. The adapter must preserve an explicit
+For 0.9.0 select GPT-6.3 Astra in Codex. The adapter must preserve an explicit
 choice for every worker, reviewer, retry and authorized handoff. If it cannot
 verify availability and selection, it withholds that operation and reports the
 gap. Without a selection it inherits the permitted host default. Capability
@@ -258,7 +279,8 @@ Codex rows to pass, including:
 Missing mandatory evidence blocks publication by default. The
 [0.6.0](release.md#060-publication-exception),
 [0.7.0](release.md#070-publication-exception),
-[0.7.1](release.md#071-publication-exception) and
-[0.8.0](release.md#080-publication-exception) exceptions cover only those
+[0.7.1](release.md#071-publication-exception),
+[0.8.0](release.md#080-publication-exception) and
+[0.9.0](release.md#090-publication-exception) exceptions cover only those
 versions. Review, Git hygiene, truthful evidence and publication authority
 remain required.

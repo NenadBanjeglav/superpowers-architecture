@@ -7,12 +7,11 @@ planning, implementation, code review and verification. It records why an
 interface exists, which consumers rely on it and what the tests must prove.
 Autonomous mode is the default.
 
-[**0.9.0 in development**](CHANGELOG.md#090--unreleased) makes
-[reuse decisions](docs/workflow.md#reuse-across-features) explicit. When a
-shared rule changes, the plan names the affected callers and how to check
-them. Features can keep different behavior where their responsibilities differ.
-
-The latest published version is [0.8.0](CHANGELOG.md#080--2026-12-29).
+[**Version 0.9.0**](CHANGELOG.md#090--2027-01-01) helps you reuse behavior
+across features. Before adding a new implementation, the agent traces a
+similar workflow to the code and tests behind it. The plan records what
+should stay consistent, where a feature needs different behavior and how
+to check existing callers.
 
 The complete Codex plugin is the only supported package. It includes all
 16 skills, shared Node.js operations, and startup hooks. Claude, standalone
@@ -25,7 +24,7 @@ in Codex. For an existing pinned installation, follow the
 [upgrade steps](docs/installation.md#upgrade-a-pinned-git-installation).
 
 ```sh
-codex plugin marketplace add NenadBanjeglav/superpowers-architecture --ref v0.8.0
+codex plugin marketplace add NenadBanjeglav/superpowers-architecture --ref v0.9.0
 codex plugin add superpowers-architecture@superpowers-architecture
 ```
 
@@ -48,10 +47,10 @@ $superpowers-architecture:using-superpowers
 
 **Runtime limits.** Invoke the entry skill again after resuming, clearing or
 compacting context. Automatic startup failed in the Windows 0.6.0 check.
-For 0.8.0, automatic delivery, full installed workflows, host-enforced isolation,
+For 0.9.0, automatic delivery, full installed workflows, host-enforced isolation,
 fresh-task identity, checkout/plugin/receipt matching and fallback, WSL and
 native Unix remain unverified. Two Windows file-symlink tests were skipped.
-See [verification and known limits](docs/runtime-support.md#080-verification-status).
+See [verification and known limits](docs/runtime-support.md#090-verification-status).
 
 For a new project or a change in project direction:
 
@@ -65,7 +64,19 @@ For one bounded feature in an established project:
 Use brainstorming to design <outcome>, then carry it through implementation and verification.
 ```
 
-For a read-only architecture assessment, use `improve-codebase-architecture`.
+For a focused, read-only [consistency audit](docs/architecture-review.md#consistency-audits):
+
+```text
+Use improve-codebase-architecture to trace how cancellation works across
+the app. Find duplicated rules, deliberate exceptions and gaps in coverage.
+```
+
+For ordinary features, the [reuse decision](docs/workflow.md#reuse-across-features)
+is part of design and review. A first use can stay local. For example, two
+jobs can share progress feedback while keeping different retry policies.
+When the shared behavior changes, verification includes affected existing
+callers.
+
 For implementation review against accepted requirements, use `requesting-code-review`.
 For a regression, start with `systematic-debugging`. A read-only explanation
 does not create unsolicited design artifacts.
@@ -127,7 +138,7 @@ Push, merge, PR creation, deployment, publication, messages to others, and
 destructive actions require user authorization. Existing authorization is
 preserved; the workflow does not ask for it again at every phase.
 
-## What Changed for Astra
+## Astra workflow changes in 0.8.0
 
 Version 0.8.0 loads fresh-session instructions only for handoffs. Each
 worker receives one task, the global constraints and absolute paths to its
@@ -138,7 +149,7 @@ The Codex adapter preserves explicit model choices for workers, reviewers and
 retries. If it cannot verify a choice, it reports the gap and withholds dispatch.
 Without a selection, it inherits the permitted host default.
 
-The modeled instructions for subagent-driven development shrank by **15%**
+In 0.8.0 the modeled subagent-driven development instructions shrank by **15%**
 compared with the local pre-optimization baseline. This measures the UTF-8
 size of the files a controller would read. [Runtime Support](docs/runtime-support.md#080-verification-status)
 explains the comparison and its limits.

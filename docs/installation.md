@@ -1,6 +1,6 @@
 # Installation
 
-Install **Superpowers Architecture 0.8.0** as a complete Codex plugin.
+Install **Superpowers Architecture 0.9.0** as a complete Codex plugin.
 GitHub hosts source and releases. Claude,
 skills.sh and npm installation are unsupported. The private package.json
 contains tooling metadata.
@@ -11,17 +11,17 @@ contains tooling metadata.
 - Codex plugin and hook support in the client being used.
 - Select GPT-6.3 Astra in Codex for the intended workflow.
 
-The 0.8.0 adapter preserves an explicit choice for
+The 0.9.0 adapter preserves an explicit choice for
 every worker, reviewer and retry. If it cannot verify the selection it withholds
 dispatch and reports the mismatch.
 
 ## Released Package
 
-For a first install, register the GitHub marketplace at the 0.8.0 tag.
-Verify that the plugin list shows version 0.8.0 enabled.
+For a first install, register the GitHub marketplace at the 0.9.0 tag.
+Verify that the plugin list shows version 0.9.0 enabled.
 
 ```sh
-codex plugin marketplace add NenadBanjeglav/superpowers-architecture --ref v0.8.0
+codex plugin marketplace add NenadBanjeglav/superpowers-architecture --ref v0.9.0
 codex plugin add superpowers-architecture@superpowers-architecture
 codex plugin list
 ```
@@ -31,7 +31,10 @@ The catalog at `.agents/plugins/marketplace.json` points to `./`, resolved
 from the repository root. It does not contain a duplicate skill tree.
 
 Start a new session after installation or refresh. A running task does not
-automatically receive refreshed skill instructions.
+automatically receive refreshed skill instructions. Invoke
+`$superpowers-architecture:using-superpowers` in the new task. To try
+a read-only review, ask `improve-codebase-architecture` to audit a specific
+workflow for duplicated behavior and intentional differences.
 
 ## Upgrade a Pinned Git Installation
 
@@ -41,18 +44,19 @@ replace that registration, then reinstall the plugin:
 
 ```sh
 codex plugin marketplace remove superpowers-architecture
-codex plugin marketplace add NenadBanjeglav/superpowers-architecture --ref v0.8.0
+codex plugin marketplace add NenadBanjeglav/superpowers-architecture --ref v0.9.0
 codex plugin add superpowers-architecture@superpowers-architecture
 ```
 
 These commands target only this Git marketplace. For a local development
 marketplace, keep its existing name/source and follow Local Development below.
-Run `codex plugin list` and confirm 0.8.0. Start a new task. `marketplace upgrade`
+Run `codex plugin list` and confirm 0.9.0. Start a new task. `marketplace upgrade`
 refreshes the configured ref; it does not select a newer tag for a pinned install.
 
 ## Recover Task Progress
 
-Version 0.8.0 changes the progress API for subagent-driven development (SDD).
+Upgrading from 0.8.0 requires no progress migration. Version 0.8.0 introduced
+the current progress interface for subagent-driven development (SDD).
 If you use the bundled helpers directly, pass `--binding FILE` to both
 `sdd progress read` and `sdd progress complete`. The file is the exact
 [v2 binding produced during planning](../skills/writing-plans/SKILL.md#implementation-binding).
@@ -83,10 +87,10 @@ Repeat the invocation after resuming, clearing, or compacting context.
 The prior 0.6.0 Windows checks discovered all 16 skills but did not deliver
 startup instructions automatically, even after hook trust and an app restart.
 Manual invocation remains the workaround. Automatic startup, context recovery
-and complete installed workflows remain unverified for 0.8.0. Host-enforced
+and complete installed workflows remain unverified for 0.9.0. Host-enforced
 isolation, fresh-task identity, exact checkout/plugin/receipt matching,
 fallback, WSL and native Unix also need verification. See
-[Runtime Support](runtime-support.md#080-verification-status) for the Windows
+[Runtime Support](runtime-support.md#090-verification-status) for the Windows
 test skips and the release-specific publication decision.
 
 ## Startup Hook Trust

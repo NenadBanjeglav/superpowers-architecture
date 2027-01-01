@@ -24,7 +24,7 @@
   "interface": {
     "displayName": "Superpowers Architecture",
     "shortDescription": "Architecture-first Superpowers for Codex and GPT-6.3 Astra",
-    "longDescription": "Plan, implement and review software in Codex with 16 architecture-first skills optimized for GPT-6.3 Astra. Trace shared behavior to real callers and check existing features when defaults change. Use evidence about project stage and consumers to make reversible choices. Retire obsolete requirements through reviewed successors. Tie progress to the selected plan, protect staged work and review committed and pending changes. Workers and reviewers preserve your explicit model choice or report when it is unavailable. Autonomous is the default. Review-gated is opt-in. Invoke using-superpowers at startup and after context changes. Automatic delivery and complete installed workflows remain unverified.",
+    "longDescription": "Design, implement and review software with 16 Codex skills optimized for GPT-6.3 Astra. Trace a feature to existing code, choose what to share and verify affected callers. Audit a workflow for duplicated rules and intentional exceptions. Use project stage and consumer evidence to make reversible choices. Retire obsolete requirements through reviewed successors. Workers preserve explicit model choices or report a mismatch. Autonomous is the default. Review-gated is opt-in. Invoke using-superpowers on entry and after context changes. Automatic delivery and full installed workflows remain unverified.",
     "developerName": "Nenad Banjeglav",
     "category": "Coding",
     "capabilities": [

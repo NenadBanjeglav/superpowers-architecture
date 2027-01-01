@@ -12,7 +12,23 @@ The complete package includes .codex-plugin/plugin.json, all 16 skills, shared
 operations, assets, and Codex hooks. The one-entry repository catalog locates
 that root package; it is not another product channel.
 
-## Additional 0.9.0 checks (unreleased)
+## 0.9.0 Publication Exception
+
+On 2027-01-01 the maintainer requested integration, documentation, GitHub
+publication of 0.9.0 and a local plugin refresh after the reviewed candidate
+and outstanding host checks were presented. This permits publication of
+0.9.0 with the [reported limits](runtime-support.md#090-verification-status).
+It applies only to this version. The full matrix remains the default for
+later releases.
+
+Automatic startup, resume, clear and compaction, full installed workflows,
+host-enforced isolation, genuine fresh tasks, exact checkout, plugin and
+receipt matching, automatic launch and fallback, WSL and native Unix remain
+unverified. Two Windows file-symlink checks were skipped for lack of privilege.
+Keep the explicit entry workaround and distinguish the historical 0.6.0
+startup failure from current unknowns.
+
+## Additional 0.9.0 checks
 
 Use the existing matrix and ignored fixtures. Check that an ordinary feature
 finds a real owner through an alias or same-name local copy. Inspect an
@@ -21,7 +37,7 @@ and observable checks. Exercise a first use, a non-UI pattern with distinct
 lifetimes and a scoped consistency audit. Verify that reviewers catch a bypass
 and an unchanged caller broken by a new default, accept an intentional
 exception and request missing evidence. Keep scenario results separate from
-installed workflow evidence. The full publication conditions still apply.
+installed workflow evidence. Apply the publication conditions for the target version.
 
 ## 0.8.0 Release Evidence
 
@@ -267,7 +283,7 @@ and tags through a non-force path, publish the exact notes, update repository
 About/topics to the actual Codex/Astra scope, then read remote state back. Preserve
 existing history and published tags.
 
-The 0.6.0, 0.7.0, 0.7.1 and 0.8.0 release notes must distinguish the historical startup
+The 0.6.0, 0.7.0, 0.7.1, 0.8.0 and 0.9.0 release notes must distinguish the historical startup
 failure from current unverified behavior, state all remaining installed-host
 gaps, give the manual entry-skill workaround, and distinguish
 source, installed-helper, and actual host evidence. The maintainer's exception

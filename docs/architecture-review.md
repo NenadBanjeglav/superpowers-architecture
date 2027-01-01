@@ -12,9 +12,9 @@ requested. They identify opportunities; they never approve design,
 implementation, or release.
 
 For source checks, installed helper results and known host limitations, see
-[0.8.0 verification status](runtime-support.md#080-verification-status).
+[0.9.0 verification status](runtime-support.md#090-verification-status).
 
-## Consistency audits in 0.9.0 (unreleased)
+## Consistency audits
 
 Ask for an audit of a responsibility, such as how a project handles a canceled
 operation. The report groups the requested paths by behavior and traces them
